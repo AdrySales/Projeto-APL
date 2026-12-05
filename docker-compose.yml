@@ -76,6 +76,8 @@ services:
       - "80:80"
       - "443:443"
       - "443:443/udp"
+      # Configurador numa porta própria enquanto não há subdomínio admin (ADMIN_DOMAIN=servidor:8443)
+      - "8443:8443"
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN}
       ADMIN_DOMAIN: ${ADMIN_DOMAIN}
