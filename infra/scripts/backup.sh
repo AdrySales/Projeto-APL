@@ -13,7 +13,7 @@ mkdir -p backups
 
 docker compose exec -T postgres pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom \
   > "backups/db_${STAMP}.dump"
-docker compose run --rm --no-deps -v "$(pwd)/backups:/backups" --entrypoint sh api \
+docker compose run --rm --no-deps --user root -v "$(pwd)/backups:/backups" --entrypoint sh api \
   -c "tar -czf /backups/uploads_${STAMP}.tar.gz -C /data uploads"
 
 find backups -type f -mtime +14 -delete
