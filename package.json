@@ -1,0 +1,25 @@
+{
+  "name": "apl-monorepo",
+  "private": true,
+  "description": "Academia Palmarense de Letras — site público, configurador (admin) e API",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:api": "npm run dev -w @apl/api",
+    "dev:site": "npm run dev -w @apl/site",
+    "dev:admin": "npm run dev -w @apl/admin",
+    "build": "npm run build -w @apl/api && npm run build -w @apl/site && npm run build -w @apl/admin",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d",
+    "db:down": "docker compose -f docker-compose.dev.yml down",
+    "db:migrate": "npm run db:migrate -w @apl/api",
+    "db:seed": "npm run db:seed -w @apl/api",
+    "db:studio": "npm run db:studio -w @apl/api"
+  }
+}

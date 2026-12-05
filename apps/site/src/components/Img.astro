@@ -1,0 +1,28 @@
+---
+/**
+ * Imagem da biblioteca de mídia: usa a miniatura (thumbUrl) em cartões e listas
+ * e o arquivo grande (url) em destaques. Sempre com alt, width/height e lazy.
+ */
+import type { Media } from '@apl/shared';
+
+interface Props {
+  media: Media;
+  variant?: 'thumb' | 'full';
+  class?: string;
+  alt?: string;
+  eager?: boolean;
+}
+
+const { media, variant = 'full', class: className, alt, eager = false } = Astro.props;
+const src = variant === 'thumb' ? media.thumbUrl || media.url : media.url;
+---
+
+<img
+  class={className}
+  src={src}
+  alt={alt ?? media.alt ?? ''}
+  width={media.width || undefined}
+  height={media.height || undefined}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>

@@ -1,0 +1,25 @@
+{
+  "name": "@apl/site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site público da Academia Palmarense de Letras (Astro SSR)",
+  "scripts": {
+    "dev": "dotenv -e ../../.env -- astro dev",
+    "build": "astro build",
+    "start": "node dist/server/entry.mjs",
+    "preview": "dotenv -e ../../.env -- astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@apl/shared": "*",
+    "@astrojs/node": "~9.5.5",
+    "astro": "~5.18.2",
+    "page-flip": "^2.0.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "dotenv-cli": "^11.1.0",
+    "typescript": "~5.9.3"
+  }
+}

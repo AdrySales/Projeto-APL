@@ -1,0 +1,33 @@
+---
+/** Ícones vetoriais das insígnias sem imagem (seal / cert / music). */
+import type { Insignia } from '@apl/shared';
+import Seal from './Seal.astro';
+
+interface Props {
+  icon: Insignia['icon'];
+  shortName: string;
+}
+
+const { icon, shortName } = Astro.props;
+---
+
+{
+  icon === 'seal' ? (
+    <div style="width:150px;height:150px">
+      <Seal shortName={shortName} />
+    </div>
+  ) : icon === 'music' ? (
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="50" fill="#0f3029" />
+      <path d="M50 35v40a10 8 0 1 1-6-7V40l32-8v34a10 8 0 1 1-6-7V30" fill="none" stroke="#dcc184" stroke-width="3" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="14" y="20" width="92" height="66" fill="#fff" stroke="#b8914b" stroke-width="2" />
+      <rect x="20" y="26" width="80" height="54" fill="none" stroke="#dcc184" />
+      <path d="M32 40h56M32 50h56M40 60h40" stroke="#0f3029" stroke-width="2" />
+      <circle cx="84" cy="84" r="14" fill="#7a2533" />
+      <path d="M78 96l-4 16 10-6 10 6-4-16" fill="#7a2533" />
+    </svg>
+  )
+}

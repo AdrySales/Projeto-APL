@@ -1,0 +1,72 @@
+---
+/** Histórico — GET /pages/historico + /timeline */
+import { inlineMarkup, toParagraphs } from '@apl/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Img from '../components/Img.astro';
+import { api, setPublicCache } from '../lib/api';
+import { NAV } from '../lib/site';
+
+const [{ settings, page }, events] = await Promise.all([api.page('historico'), api.timeline()]);
+setPublicCache(Astro.response.headers);
+
+const label = NAV.find((n) => n.key === 'historico')!.title;
+const { city } = page;
+const cityParagraphs = toParagraphs(city.paragraphs);
+const showCity = Boolean(city.eyebrow || city.title || cityParagraphs.length || city.image);
+---
+
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="historico">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
+
+  {
+    showCity && (
+      <section class="block alt">
+        <div class:list={['wrap city', { solo: !city.image }]}>
+          <div class="reveal">
+            {city.eyebrow && (
+              <div class="eyebrow" style="color:var(--gold)">
+                {city.eyebrow}
+              </div>
+            )}
+            {city.title && <h2 style="font-size:2.5rem;margin-top:.4em" set:html={inlineMarkup(city.title)} />}
+            {cityParagraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+          {city.image && (
+            <figure class="framed reveal" style="margin:0">
+              <Img media={city.image} />
+              {city.image.caption && <figcaption>{city.image.caption}</figcaption>}
+            </figure>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    events.length > 0 && (
+      <section class="block">
+        <div class="wrap">
+          <SectionHead eyebrow={page.timeline.eyebrow} title={page.timeline.title} subtitle={page.timeline.subtitle} />
+          <div class="timeline">
+            {events.map((e) => (
+              <div class="tl reveal">
+                <div class="yr">{e.year}</div>
+                <h3>{e.title}</h3>
+                {e.description && <p>{e.description}</p>}
+                {e.image && (
+                  <figure>
+                    <Img media={e.image} variant="thumb" />
+                  </figure>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

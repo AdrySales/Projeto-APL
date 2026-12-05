@@ -1,0 +1,44 @@
+---
+/** Paginação numérica (?pagina=N). */
+interface Props {
+  page: number;
+  totalPages: number;
+  basePath: string;
+}
+
+const { page, totalPages, basePath } = Astro.props;
+const href = (n: number) => (n <= 1 ? basePath : `${basePath}?pagina=${n}`);
+
+// Janela de páginas: primeira, última e vizinhas da atual, com reticências
+const items: (number | 'gap')[] = [];
+for (let n = 1; n <= totalPages; n++) {
+  if (n === 1 || n === totalPages || Math.abs(n - page) <= 1) items.push(n);
+  else if (items[items.length - 1] !== 'gap') items.push('gap');
+}
+---
+
+{
+  totalPages > 1 && (
+    <nav class="pager" aria-label="Paginação">
+      {page > 1 ? (
+        <a href={href(page - 1)} rel="prev" aria-label="Página anterior">← Anterior</a>
+      ) : (
+        <span class="off" aria-hidden="true">← Anterior</span>
+      )}
+      {items.map((it) =>
+        it === 'gap' ? (
+          <span class="gap" aria-hidden="true">…</span>
+        ) : (
+          <a href={href(it)} aria-current={it === page ? 'page' : undefined} aria-label={`Página ${it}`}>
+            {it}
+          </a>
+        ),
+      )}
+      {page < totalPages ? (
+        <a href={href(page + 1)} rel="next" aria-label="Próxima página">Próxima →</a>
+      ) : (
+        <span class="off" aria-hidden="true">Próxima →</span>
+      )}
+    </nav>
+  )
+}

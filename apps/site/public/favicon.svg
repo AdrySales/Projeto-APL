@@ -1,0 +1,7 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="48" fill="#0f3029"/><circle cx="50" cy="50" r="43" fill="none" stroke="#dcc184" stroke-width="1.2"/>
+  <circle cx="50" cy="50" r="39" fill="none" stroke="#dcc184" stroke-width=".5" stroke-dasharray="1.5 2.5"/>
+  <path d="M50 22 C 58 32, 60 44, 50 58 C 40 44, 42 32, 50 22Z" fill="#dcc184" opacity=".9"/>
+  <path d="M50 58 L50 30" stroke="#0f3029" stroke-width="1"/>
+  <text x="50" y="74" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="12" letter-spacing="1.5" fill="#fff">APLE</text>
+</svg>

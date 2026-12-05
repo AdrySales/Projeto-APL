@@ -1,0 +1,63 @@
+---
+/** Livros dos Apleanos — GET /pages/livros + /books (estante com todas as obras) */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { api, setPublicCache } from '../../lib/api';
+
+const [{ settings, page }, books] = await Promise.all([api.page('livros'), api.books()]);
+setPublicCache(Astro.response.headers);
+
+const label = 'Livros dos Apleanos';
+const authors = new Set(books.map((b) => b.author.trim().toLowerCase())).size;
+---
+
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="acervo">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
+
+  <section class="block books-desk">
+    <div class="wrap">
+      {
+        books.length > 0 ? (
+          <>
+            <p class="library-intro">
+              {books.length} {books.length === 1 ? 'livro' : 'livros'} de {authors} {authors === 1 ? 'acadêmico' : 'acadêmicos'} na estante da
+              Academia. Escolha uma obra para abri-la e folhear suas páginas.
+            </p>
+            <div class="library">
+              {books.map((b) => (
+                <a class="shelf-book reveal" href={`/livros/${b.slug}`}>
+                  <div class="sb-stand">
+                    <span class="sb-book">
+                      {b.cover ? (
+                        <img
+                          src={b.cover.thumbUrl || b.cover.url}
+                          alt={b.cover.alt || `Capa do livro ${b.title}`}
+                          width={b.cover.width || undefined}
+                          height={b.cover.height || undefined}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <span class="ob-leather">
+                          <span class="ob-leather-t">{b.title}</span>
+                          <span class="ob-leather-a">{b.author}</span>
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  <div class="sb-info">
+                    <h3>{b.title}</h3>
+                    <small>{b.author}</small>
+                    {b.year && <span class="yr">{b.year}</span>}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </>
+        ) : (
+          <p class="empty" style="color:#cdd8d1">A estante dos Apleanos está sendo organizada e será publicada em breve.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

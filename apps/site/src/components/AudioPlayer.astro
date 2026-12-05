@@ -1,0 +1,25 @@
+---
+/** Player de áudio nativo com o visual do site (ex.: Hino da APLE). */
+import type { Media } from '@apl/shared';
+
+interface Props {
+  audio: Media;
+  label: string;
+}
+
+const { audio, label } = Astro.props;
+---
+
+<figure class="audio-player">
+  <figcaption>
+    <span class="ico" aria-hidden="true">♪</span>
+    <span>
+      <b>{label}</b>
+      {audio.caption && <small>{audio.caption}</small>}
+    </span>
+  </figcaption>
+  <audio controls preload="none" aria-label={label}>
+    <source src={audio.url} type={audio.mimeType || undefined} />
+    Seu navegador não reproduz áudio. <a href={audio.url}>Baixe o arquivo</a>.
+  </audio>
+</figure>

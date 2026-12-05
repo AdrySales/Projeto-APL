@@ -1,0 +1,267 @@
+---
+/** Início — GET /api/public/pages/inicio + /api/public/news/home + /api/public/books/home */
+import { formatDateLong, formatMonthYear, inlineMarkup, PAGE_LABELS, toParagraphs } from '@apl/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Medallion from '../components/Medallion.astro';
+import SectionHead from '../components/SectionHead.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import Img from '../components/Img.astro';
+import OpenBook from '../components/OpenBook.astro';
+import BookSpines from '../components/BookSpines.astro';
+import { api, setPublicCache, type BookData } from '../lib/api';
+import { toReaderBook } from '../lib/books';
+import { linkAttrs, socialLinks } from '../lib/site';
+
+// A vitrine de livros é opcional: se falhar, a página inicial continua no ar
+const [{ settings, page }, home, booksHome] = await Promise.all([
+  api.page('inicio'),
+  api.newsHome(),
+  api.booksHome().catch(() => null),
+]);
+setPublicCache(Astro.response.headers);
+
+const { hero, stats, about, portal, news, social, books } = page;
+const buttons = [
+  { ...hero.primaryButton, cls: 'btn btn-gold' },
+  { ...hero.secondaryButton, cls: 'btn btn-ghost' },
+].filter((b) => b.label.trim() && b.href.trim());
+const visibleStats = stats.filter((s) => s.label.trim());
+const aboutParagraphs = toParagraphs(about.paragraphs);
+const follow = socialLinks(settings);
+
+// Cartões do "Explore": rótulos e ícones fixos; descrições vindas do configurador
+const PORTAL = [
+  {
+    key: 'academicos',
+    href: '/academicos',
+    icon: '<path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  },
+  {
+    key: 'presidentes',
+    href: '/presidentes',
+    icon: '<rect x="5" y="3" width="14" height="18" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 17a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  },
+  {
+    key: 'diretoria',
+    href: '/diretoria',
+    icon: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-6 10 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  },
+  {
+    key: 'insignias',
+    href: '/insignias',
+    icon: '<circle cx="12" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  },
+  {
+    key: 'historico',
+    href: '/historico',
+    icon: '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.4"/>',
+  },
+] as const;
+
+const featured = home.featured;
+const latest = home.latest;
+const hasNews = Boolean(featured) || latest.length > 0;
+
+// Livro aberto em destaque (ou o primeiro da estante, se nenhum estiver marcado)
+const shelfBooks = booksHome?.books ?? [];
+let openBook: BookData | null = booksHome?.featured ?? null;
+if (!openBook && books.show && shelfBooks[0]) {
+  openBook = await api
+    .bookBySlug(shelfBooks[0].slug)
+    .then((r) => r.book)
+    .catch(() => null);
+}
+const showBooks = books.show && openBook !== null;
+---
+
+<BaseLayout settings={settings} current="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        {hero.eyebrow && <div class="eyebrow">{hero.eyebrow}</div>}
+        {hero.title ? <h1 set:html={inlineMarkup(hero.title)} /> : <h1>{settings.siteName}</h1>}
+        {hero.lead && <p class="lead">{hero.lead}</p>}
+        {
+          settings.motto.length > 0 && (
+            <div class="motto">
+              {settings.motto.map((w, i) => (
+                <>
+                  {i > 0 && <i />}
+                  <span>{w}</span>
+                </>
+              ))}
+            </div>
+          )
+        }
+        {
+          buttons.length > 0 && (
+            <div class="btn-row">
+              {buttons.map((b) => (
+                <a class={b.cls} {...linkAttrs(b.href)}>
+                  {b.label}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+      <Medallion text={hero.medallionText} settings={settings} />
+    </div>
+  </section>
+
+  {
+    visibleStats.length > 0 && (
+      <div class="stats">
+        <div class="wrap" style={`--n:${visibleStats.length}`}>
+          {visibleStats.map((s) => (
+            <div class="stat">
+              <b data-count={s.value}>{s.value}</b>
+              <span>{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <section class="block">
+    <div class:list={['wrap about', { solo: !about.image }]}>
+      <div class="reveal">
+        {about.eyebrow && <div class="eyebrow" style="color:var(--gold)">{about.eyebrow}</div>}
+        {about.title && <h2 style="font-size:2.6rem;margin-top:.4em" set:html={inlineMarkup(about.title)} />}
+        {aboutParagraphs.map((p) => <p>{p}</p>)}
+        {about.quote && <div class="quote">{about.quote}</div>}
+        {about.buttonLabel && <a class="btn btn-gold" href="/historico">{about.buttonLabel}</a>}
+      </div>
+      {
+        about.image && (
+          <figure class="framed reveal" style="margin:0">
+            <Img media={about.image} />
+            {about.image.caption && <figcaption>{about.image.caption}</figcaption>}
+          </figure>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <SectionHead eyebrow={portal.eyebrow} title={portal.title} subtitle={portal.subtitle} />
+      <div class="portal">
+        {
+          PORTAL.map((c) => (
+            <a href={c.href} class="reveal">
+              <div class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={c.icon} />
+              </div>
+              <h3>{PAGE_LABELS[c.key]}</h3>
+              {portal.cards[c.key] && <p>{portal.cards[c.key]}</p>}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <SectionHead eyebrow={news.eyebrow} title={news.title} subtitle={news.subtitle} fallbackTitle="Notícias" />
+      {
+        hasNews ? (
+          <div class:list={['news', { solo: !featured || latest.length === 0 }]}>
+            {featured && (
+              <article class="news-feature reveal">
+                {featured.cover ? (
+                  <Img media={featured.cover} />
+                ) : (
+                  <div class="noimg" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path fill="#dcc184" d="M4 3h11l5 5v13H4V3zm10 1.5V9h4.5L14 4.5zM7 12h10v1.5H7V12zm0 3h10v1.5H7V15zm0 3h7v1.5H7V18z" /></svg>
+                  </div>
+                )}
+                <div class="body">
+                  <time class="date" datetime={featured.publishedAt}>{formatDateLong(featured.publishedAt)}</time>
+                  <h3>{featured.title}</h3>
+                  {featured.summary && <p>{featured.summary}</p>}
+                  <a href={`/noticias/${featured.slug}`}>Ler a notícia completa →</a>
+                </div>
+              </article>
+            )}
+            {latest.length > 0 && (
+              <div class="news-list reveal">
+                {latest.map((n) => (
+                  <a href={`/noticias/${n.slug}`}>
+                    <time class="date" datetime={n.publishedAt}>{formatMonthYear(n.publishedAt)}</time>
+                    <h4>{n.title}</h4>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <p class="empty">Nenhuma notícia publicada ainda.</p>
+        )
+      }
+      <p class="more-link"><a class="btn btn-gold" href="/noticias">Ver todas as notícias →</a></p>
+    </div>
+  </section>
+
+  {
+    showBooks && openBook && (
+      <section class="block books-desk" id="livros">
+        <div class="wrap">
+          <SectionHead eyebrow={books.eyebrow} title={books.title} subtitle={books.subtitle} fallbackTitle="Livros dos Apleanos" />
+          <OpenBook book={toReaderBook(openBook)} id="livro-aberto" bookLink />
+          <p class="book-caption" data-book-caption>
+            Aberto na mesa: <b data-field="title">{openBook.title}</b>, de <span data-field="author">{openBook.author}</span> ·{' '}
+            <a href={`/livros/${openBook.slug}`} data-field="link">Página do livro →</a>
+          </p>
+          {shelfBooks.length > 1 && <BookSpines books={shelfBooks} target="livro-aberto" active={openBook.slug} />}
+          <p class="more-link">
+            <a class="btn btn-gold" href="/livros">{books.buttonLabel || 'Ver todos os livros →'}</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    follow.length > 0 && (
+      <section class="block follow">
+        <div class="wrap">
+          {social.eyebrow && (
+            <div class="eyebrow" style="justify-content:center">
+              {social.eyebrow}
+            </div>
+          )}
+          {social.title && <h2 style="font-size:2.6rem;margin-top:.4em" set:html={inlineMarkup(social.title)} />}
+          {social.subtitle && <p>{social.subtitle}</p>}
+          <div class="follow-grid" style={`--n:${follow.length}`}>
+            {follow.map((l) => (
+              <a href={l.url} target="_blank" rel="noopener">
+                <SocialIcon name={l.key} />
+                <b>{l.name}</b>
+                {l.label && <small>{l.label}</small>}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  // Legenda "Aberto na mesa" acompanha o livro trocado pela estante
+  const caption = document.querySelector<HTMLElement>('[data-book-caption]');
+  document.getElementById('livro-aberto')?.addEventListener('openbook:change', (e) => {
+    const b = (e as CustomEvent<{ slug: string; title: string; author: string }>).detail;
+    if (!caption) return;
+    const set = (k: string, v: string) => {
+      const el = caption.querySelector<HTMLElement>(`[data-field="${k}"]`);
+      if (el) el.textContent = v;
+    };
+    set('title', b.title);
+    set('author', b.author);
+    caption.querySelector<HTMLAnchorElement>('[data-field="link"]')?.setAttribute('href', `/livros/${b.slug}`);
+  });
+</script>

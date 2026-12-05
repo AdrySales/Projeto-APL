@@ -1,0 +1,54 @@
+---
+/** Página do Acervo — GET /settings + /acervo/:slug (404 se não existir) */
+import { ACERVO_CATEGORY_LABELS } from '@apl/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import AudioPlayer from '../../components/AudioPlayer.astro';
+import Img from '../../components/Img.astro';
+import { api, isNotFound, notFound, setPublicCache } from '../../lib/api';
+import { audioLabel, summaryIsDistinct } from '../../lib/site';
+
+const slug = Astro.params.slug ?? '';
+
+let data;
+try {
+  const [settings, res] = await Promise.all([api.settings(), api.acervoBySlug(slug)]);
+  data = { settings, page: res.page };
+} catch (err) {
+  if (isNotFound(err)) return notFound();
+  throw err;
+}
+setPublicCache(Astro.response.headers);
+
+const { settings, page } = data;
+// Não repete a capa quando ela já aparece dentro do conteúdo
+const showCover = page.cover && !page.content.includes(page.cover.url);
+---
+
+<BaseLayout settings={settings} title={page.title} description={page.summary} image={page.cover} current="acervo">
+  <PageHero
+    fallbackTitle={page.title}
+    crumb={page.title}
+    trail={[{ href: '/acervo', label: 'Acervo' }]}
+    subtitle={summaryIsDistinct(page.summary, page.content) ? page.summary : undefined}
+    titleClass="article-title"
+  >
+    <div class="meta">{ACERVO_CATEGORY_LABELS[page.category] ?? 'Acervo'}</div>
+  </PageHero>
+
+  <section class="block">
+    <article class="wrap article">
+      {page.audio && <AudioPlayer audio={page.audio} label={audioLabel(page.slug, page.title)} />}
+      {
+        showCover && page.cover && (
+          <figure class="framed article-cover">
+            <Img media={page.cover} eager />
+            {page.cover.caption && <figcaption>{page.cover.caption}</figcaption>}
+          </figure>
+        )
+      }
+      {page.content && <div class="prose" set:html={page.content} />}
+      <p class="more-link"><a href={`/acervo#${page.category}`}>← Voltar ao Acervo</a></p>
+    </article>
+  </section>
+</BaseLayout>

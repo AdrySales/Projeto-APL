@@ -1,0 +1,36 @@
+---
+/** Barra superior: redes sociais, e-mail e botões de acessibilidade. */
+import type { SiteSettings } from '../lib/api';
+import { socialLinks } from '../lib/site';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+// No topo ficam só os ícones de Instagram, Facebook e YouTube (como no protótipo)
+const links = socialLinks(settings).filter((l) => l.key !== 'blog');
+---
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="social" aria-label="Redes sociais">
+      {
+        links.map((l) => (
+          <a href={l.url} target="_blank" rel="noopener" aria-label={l.name}>
+            <SocialIcon name={l.key} />
+          </a>
+        ))
+      }
+      {settings.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+    </div>
+    <div class="a11y" role="group" aria-label="Acessibilidade">
+      <span>Acessibilidade:</span>
+      <button type="button" data-fs="-1" aria-label="Diminuir letra">A−</button>
+      <button type="button" data-fs="0" aria-label="Letra normal">A</button>
+      <button type="button" data-fs="1" aria-label="Aumentar letra">A+</button>
+      <button type="button" id="hcBtn" aria-pressed="false" aria-label="Alto contraste">◐</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+---
+/** Galeria de Fotos — GET /pages/galeria + /albums (mais recentes primeiro, ordem da API) */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import AlbumCard from '../../components/AlbumCard.astro';
+import { api, setPublicCache } from '../../lib/api';
+
+const [{ settings, page }, albums] = await Promise.all([api.page('galeria'), api.albums()]);
+setPublicCache(Astro.response.headers);
+
+const label = 'Galeria de Fotos';
+---
+
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="acervo">
+  <PageHero
+    title={page.hero.title}
+    fallbackTitle={label}
+    subtitle={page.hero.subtitle}
+    trail={[{ href: '/acervo', label: 'Acervo' }]}
+  />
+
+  <section class="block">
+    <div class="wrap">
+      {
+        albums.length > 0 ? (
+          <div class="album-grid">
+            {albums.map((a) => (
+              <AlbumCard album={a} />
+            ))}
+          </div>
+        ) : (
+          <p class="empty">Nenhum álbum publicado ainda.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

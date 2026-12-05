@@ -1,0 +1,76 @@
+---
+/**
+ * Prateleira com as lombadas dos livros. Clicar numa lombada abre o livro
+ * no livro aberto indicado por `target` (id), sem recarregar a página.
+ * Sem JavaScript, cada lombada é um link para /livros/<slug>.
+ */
+import type { BookSummaryData } from '../lib/api';
+import { spineStyle } from '../lib/books';
+
+interface Props {
+  books: BookSummaryData[];
+  /** id do componente OpenBook que recebe o livro. */
+  target: string;
+  /** Livro aberto inicialmente. */
+  active?: string;
+  label?: string;
+}
+
+const { books, target, active, label = 'Escolha outro livro na estante' } = Astro.props;
+---
+
+<div class="shelf" data-spines={target}>
+  <p class="shelf-label">{label}</p>
+  <div class="spines" role="group" aria-label="Livros na estante">
+    <span class="bookend" aria-hidden="true"></span>
+    {
+      books.map((b) => (
+        <a
+          class="spine"
+          href={`/livros/${b.slug}`}
+          data-slug={b.slug}
+          data-no-curtain
+          style={spineStyle(b)}
+          title={`${b.title} — ${b.author}`}
+          aria-pressed={b.slug === active ? 'true' : 'false'}
+          role="button"
+        >
+          <span class="spine-t">{b.title}</span>
+          <span class="spine-a">{b.author}</span>
+        </a>
+      ))
+    }
+    <span class="bookend" aria-hidden="true"></span>
+  </div>
+  <div class="plank" aria-hidden="true"></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spines]').forEach((shelf) => {
+    const book = document.getElementById(shelf.dataset.spines ?? '');
+    if (!book) return;
+    const spines = shelf.querySelectorAll<HTMLAnchorElement>('.spine');
+    const mark = (slug: string) => spines.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.slug === slug)));
+
+    shelf.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // nova aba: deixa o link
+      const spine = (e.target as Element).closest<HTMLAnchorElement>('.spine');
+      if (!spine?.dataset.slug) return;
+      e.preventDefault();
+      mark(spine.dataset.slug);
+      book.dispatchEvent(new CustomEvent('openbook:open', { detail: { slug: spine.dataset.slug } }));
+      // Em telas pequenas, rola até o livro
+      const top = book.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * 0.5) book.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    // Barra de espaço também ativa (role="button")
+    shelf.addEventListener('keydown', (e) => {
+      const spine = (e.target as Element).closest<HTMLAnchorElement>('.spine');
+      if (spine && e.key === ' ') {
+        e.preventDefault();
+        spine.click();
+      }
+    });
+    book.addEventListener('openbook:change', (e) => mark((e as CustomEvent<{ slug: string }>).detail.slug));
+  });
+</script>

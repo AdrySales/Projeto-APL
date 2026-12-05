@@ -1,0 +1,102 @@
+---
+/**
+ * Galeria de fotos com lightbox leve (vanilla JS, <dialog> nativo).
+ * Sem JavaScript, cada miniatura abre a imagem grande normalmente.
+ * Teclado: Enter abre, ←/→ navegam, Esc fecha (o foco volta à miniatura).
+ */
+import type { Media } from '@apl/shared';
+
+interface Props {
+  images: Media[];
+  title?: string;
+  /** Mostra o título (h2) acima das miniaturas. */
+  showTitle?: boolean;
+  class?: string;
+}
+
+const { title = 'Galeria de fotos', showTitle = true, class: className = 'article-gallery' } = Astro.props;
+// Só imagens (a biblioteca também guarda áudios)
+const images = Astro.props.images.filter((m) => (m.kind ?? 'image') === 'image');
+---
+
+{
+  images.length > 0 && (
+    <section class={className} data-gallery aria-label={title}>
+      {showTitle && <h2>{title}</h2>}
+      <div class="thumbs">
+        {images.map((m, i) => (
+          <a
+            href={m.url}
+            data-lightbox={i}
+            data-caption={m.caption}
+            data-alt={m.alt}
+            aria-label={`Ampliar foto ${i + 1} de ${images.length}${m.alt ? `: ${m.alt}` : ''}`}
+          >
+            <img src={m.thumbUrl || m.url} alt={m.alt} width={m.width || undefined} height={m.height || undefined} loading="lazy" decoding="async" />
+          </a>
+        ))}
+      </div>
+      <dialog class="lightbox" aria-label="Visualização da foto">
+        <figure>
+          <img alt="" />
+          <figcaption hidden></figcaption>
+        </figure>
+        <div class="count" aria-live="polite"></div>
+        <button type="button" class="close" aria-label="Fechar">✕</button>
+        <button type="button" class="prev" aria-label="Foto anterior">←</button>
+        <button type="button" class="next" aria-label="Próxima foto">→</button>
+      </dialog>
+    </section>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+    const dlg = root.querySelector<HTMLDialogElement>('dialog.lightbox');
+    if (!dlg || links.length === 0 || typeof dlg.showModal !== 'function') return;
+    const img = dlg.querySelector('img')!;
+    const cap = dlg.querySelector('figcaption')!;
+    const count = dlg.querySelector<HTMLElement>('.count')!;
+    const prev = dlg.querySelector<HTMLButtonElement>('.prev')!;
+    const next = dlg.querySelector<HTMLButtonElement>('.next')!;
+    let index = 0;
+
+    const show = (i: number) => {
+      index = (i + links.length) % links.length;
+      const a = links[index]!;
+      img.src = a.href;
+      img.alt = a.dataset.alt ?? '';
+      cap.textContent = a.dataset.caption ?? '';
+      cap.hidden = !a.dataset.caption;
+      count.textContent = `${index + 1} / ${links.length}`;
+    };
+
+    const single = links.length === 1;
+    prev.hidden = single;
+    next.hidden = single;
+
+    links.forEach((a, i) =>
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        show(i);
+        dlg.showModal();
+        dlg.querySelector<HTMLButtonElement>('.close')!.focus();
+      }),
+    );
+
+    dlg.querySelector('.close')!.addEventListener('click', () => dlg.close());
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      else if (e.key === 'ArrowRight') show(index + 1);
+    });
+    // Clique fora da imagem fecha
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg || (e.target as Element).tagName === 'FIGURE') dlg.close();
+    });
+    dlg.addEventListener('close', () => links[index]?.focus());
+  });
+</script>

@@ -1,0 +1,8 @@
+/* Configurador — folha de estilos (ordem: variáveis → base → layout → componentes → telas) */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './forms.css';
+@import './media.css';
+@import './screens.css';

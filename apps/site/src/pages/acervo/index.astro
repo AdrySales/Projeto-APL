@@ -1,0 +1,113 @@
+---
+/** Acervo — GET /pages/acervo + /acervo + /albums (miniaturas do cartão da Galeria) + /books (cartão dos Livros) */
+import { ACERVO_CATEGORIES, ACERVO_CATEGORY_LABELS } from '@apl/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Img from '../../components/Img.astro';
+import { api, setPublicCache } from '../../lib/api';
+import { NAV } from '../../lib/site';
+
+const [{ settings, page }, items, albums, books] = await Promise.all([
+  api.page('acervo'),
+  api.acervo(),
+  api.albums(),
+  api.books().catch(() => []),
+]);
+setPublicCache(Astro.response.headers);
+
+const label = NAV.find((n) => n.key === 'acervo')!.title;
+// Agrupa por categoria, na ordem fixa das seções; dentro do grupo mantém a ordem da API
+const groups = ACERVO_CATEGORIES.map((key) => ({
+  key,
+  label: ACERVO_CATEGORY_LABELS[key],
+  items: items.filter((i) => i.category === key),
+})).filter((g) => g.items.length > 0);
+const covers = albums.filter((a) => a.cover).slice(0, 4);
+const bookCovers = books.filter((b) => b.cover).slice(0, 5);
+---
+
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="acervo">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
+
+  <section class="block">
+    <div class="wrap feature-stack">
+      {
+        books.length > 0 && (
+          <a class="gallery-feature books-feature reveal" href="/livros">
+            <div class="txt">
+              <div class="eyebrow">Obras dos acadêmicos</div>
+              <h2>Livros dos Apleanos</h2>
+              <p>A estante da Academia: abra os livros publicados pelos nossos acadêmicos e folheie suas páginas.</p>
+              <span class="go">{`Ver ${books.length === 1 ? 'o livro' : `os ${books.length} livros`} →`}</span>
+            </div>
+            <div class="mini-shelf" aria-hidden="true">
+              <div class="mini-books">
+                {bookCovers.map((b) => b.cover && <Img media={b.cover} variant="thumb" alt="" />)}
+              </div>
+              <div class="plank" />
+            </div>
+          </a>
+        )
+      }
+      <a class="gallery-feature reveal" href="/galeria">
+        <div class="txt">
+          <div class="eyebrow">Em imagens</div>
+          <h2>{page.galleryCard.title || 'Galeria de Fotos'}</h2>
+          {page.galleryCard.text && <p>{page.galleryCard.text}</p>}
+          <span class="go">{albums.length > 0 ? `Ver ${albums.length} ${albums.length === 1 ? 'álbum' : 'álbuns'} →` : 'Ver a galeria →'}</span>
+        </div>
+        {
+          covers.length > 0 && (
+            <div class:list={['mosaic', `n${covers.length}`]} aria-hidden="true">
+              {covers.map((a) => a.cover && <Img media={a.cover} variant="thumb" alt="" />)}
+            </div>
+          )
+        }
+      </a>
+    </div>
+  </section>
+
+  {
+    groups.map((g, gi) => (
+      <section class:list={['block', { alt: gi % 2 === 0 }]} id={g.key}>
+        <div class="wrap">
+          <SectionHead eyebrow={label} title={g.label} />
+          <div class="acervo-grid">
+            {g.items.map((it) => (
+              <a class="acervo-card reveal" href={`/acervo/${it.slug}`}>
+                {it.cover && (
+                  <div class="pic">
+                    <Img media={it.cover} variant="thumb" alt={it.cover.alt || ''} />
+                  </div>
+                )}
+                <div class="body">
+                  <h3>
+                    {it.title}
+                    {it.audio && (
+                      <span class="badge" title="Com áudio">
+                        <span aria-hidden="true">♪</span>
+                        <span class="sr">(com áudio)</span>
+                      </span>
+                    )}
+                  </h3>
+                  {it.summary && <p>{it.summary}</p>}
+                  <span class="go" aria-hidden="true">Ler →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  {
+    groups.length === 0 && (
+      <section class="block alt">
+        <div class="wrap">
+          <p class="empty">O acervo da Academia está sendo organizado e será publicado em breve.</p>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

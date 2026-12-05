@@ -1,0 +1,17 @@
+# Banco de dados para desenvolvimento local.
+# Uso: npm run db:up
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-apl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque-esta-senha}
+      POSTGRES_DB: ${POSTGRES_DB:-apl}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - apl_pg_dev:/var/lib/postgresql/data
+
+volumes:
+  apl_pg_dev:

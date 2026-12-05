@@ -1,0 +1,92 @@
+---
+/** Notícia completa — GET /settings + /news/:slug (404 se não existir ou for rascunho) */
+import { formatDateLong } from '@apl/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import Img from '../../components/Img.astro';
+import { api, isNotFound, notFound, setPublicCache } from '../../lib/api';
+import { summaryIsDistinct } from '../../lib/site';
+
+const slug = Astro.params.slug ?? '';
+
+let data;
+try {
+  const [settings, article] = await Promise.all([api.settings(), api.newsBySlug(slug)]);
+  data = { settings, ...article };
+} catch (err) {
+  if (isNotFound(err)) return notFound();
+  throw err; // API fora do ar → página 500 amigável
+}
+setPublicCache(Astro.response.headers);
+
+const { settings, news, prev, next } = data;
+const gallery = news.gallery ?? [];
+// Não repete a capa quando ela já aparece como imagem dentro do conteúdo
+const showCover = Boolean(news.cover) && !news.content.includes(news.cover!.url);
+---
+
+<BaseLayout
+  settings={settings}
+  title={news.title}
+  description={news.summary}
+  image={news.cover}
+  current="noticias"
+  ogType="article"
+  publishedTime={news.publishedAt}
+>
+  <PageHero
+    fallbackTitle={news.title}
+    crumb="Notícia"
+    trail={[{ href: '/noticias', label: 'Notícias' }]}
+    titleClass="article-title"
+  >
+    <div class="meta"><time datetime={news.publishedAt}>{formatDateLong(news.publishedAt)}</time></div>
+  </PageHero>
+
+  <section class="block">
+    <article class="wrap article">
+      {summaryIsDistinct(news.summary, news.content) && <p class="quote" style="margin-top:0">{news.summary}</p>}
+      {
+        showCover && news.cover && (
+          <figure class="framed article-cover">
+            <Img media={news.cover} eager />
+            {news.cover.caption && <figcaption>{news.cover.caption}</figcaption>}
+          </figure>
+        )
+      }
+      {news.content && <div class="prose" set:html={news.content} />}
+      {
+        news.externalUrl && (
+          <p class="external">
+            <a class="btn btn-gold" href={news.externalUrl} target="_blank" rel="noopener">
+              Ler no site original →
+            </a>
+          </p>
+        )
+      }
+
+      <Gallery images={gallery} title="Galeria de fotos" />
+
+      {
+        (prev || next) && (
+          <nav class="article-nav" aria-label="Outras notícias">
+            {prev && (
+              <a class="prev" href={`/noticias/${prev.slug}`} rel="prev">
+                <small>← Notícia anterior</small>
+                <b>{prev.title}</b>
+              </a>
+            )}
+            {next && (
+              <a class="next" href={`/noticias/${next.slug}`} rel="next">
+                <small>Próxima notícia →</small>
+                <b>{next.title}</b>
+              </a>
+            )}
+          </nav>
+        )
+      }
+      <p class="more-link"><a href="/noticias">Ver todas as notícias →</a></p>
+    </article>
+  </section>
+</BaseLayout>

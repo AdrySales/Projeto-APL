@@ -1,0 +1,200 @@
+/* ===== Estrutura: menu lateral + conteúdo ===== */
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, var(--green-800), var(--green-900));
+  color: #d8e2dc;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(220, 193, 132, 0.25);
+}
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.1rem 1.1rem;
+  border-bottom: 1px solid rgba(220, 193, 132, 0.2);
+}
+.seal {
+  color: var(--gold-light);
+  flex: none;
+}
+.sidebar__name {
+  font-family: var(--caps);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+}
+.sidebar__sub {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: #c3cfc8;
+  line-height: 1.2;
+}
+.sidebar__nav {
+  flex: 1;
+  padding: 0.75rem 0.6rem;
+}
+.nav-group + .nav-group {
+  margin-top: 0.9rem;
+}
+.nav-group__title {
+  font-family: var(--caps);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0.4rem 0.7rem;
+}
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius);
+  color: #e3ebe6;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  border-left: 3px solid transparent;
+}
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.nav-link.active {
+  background: rgba(220, 193, 132, 0.14);
+  color: var(--gold-light);
+  border-left-color: var(--gold);
+  font-weight: 600;
+}
+.nav-link .icon {
+  opacity: 0.85;
+}
+.nav-link--button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.nav-parent__label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem 0.3rem;
+  color: #e3ebe6;
+  font-size: 0.95rem;
+}
+.nav-parent.is-active > .nav-parent__label {
+  color: var(--gold-light);
+}
+.nav-sub {
+  margin: 0 0 0.25rem 1.55rem !important;
+  border-left: 1px solid rgba(220, 193, 132, 0.25);
+}
+.nav-link--sub {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  color: #c9d5ce;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.sidebar__foot {
+  padding: 0.75rem 0.6rem 1rem;
+  border-top: 1px solid rgba(220, 193, 132, 0.2);
+}
+.sidebar__user {
+  font-size: 0.8rem;
+  color: #9fb1a7;
+  padding: 0.4rem 0.7rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.main {
+  min-width: 0;
+  outline: none;
+}
+.main__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 2rem 2rem 6rem;
+}
+.topbar-mobile,
+.sidebar-backdrop {
+  display: none;
+}
+
+/* ===== Tablet / celular: menu recolhível ===== */
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .topbar-mobile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--green-800);
+    color: #fff;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 2px solid var(--gold);
+  }
+  .topbar-mobile__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid rgba(220, 193, 132, 0.5);
+    border-radius: var(--radius);
+    padding: 0.45rem 0.7rem;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .topbar-mobile__title {
+    font-family: var(--caps);
+    letter-spacing: 0.06em;
+    font-size: 0.9rem;
+  }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    z-index: 80;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  .menu-open .sidebar {
+    transform: none;
+  }
+  .menu-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(11, 38, 33, 0.5);
+  }
+  .main__inner {
+    padding: 1.25rem 1rem 7rem;
+  }
+}

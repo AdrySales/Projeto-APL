@@ -1,0 +1,26 @@
+---
+/** Cabeçalho de seção (eyebrow + título + subtítulo). Campos vazios são omitidos. */
+import { inlineMarkup } from '@apl/shared';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  /** Título usado se o campo vier vazio (opcional). */
+  fallbackTitle?: string;
+}
+
+const { eyebrow = '', title = '', subtitle = '', fallbackTitle = '' } = Astro.props;
+const heading = title.trim() || fallbackTitle;
+const show = eyebrow.trim() || heading || subtitle.trim();
+---
+
+{
+  show && (
+    <div class="sec-head reveal">
+      {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+      {heading && <h2 set:html={inlineMarkup(heading)} />}
+      {subtitle && <p>{subtitle}</p>}
+    </div>
+  )
+}

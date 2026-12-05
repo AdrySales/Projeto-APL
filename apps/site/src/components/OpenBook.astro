@@ -1,0 +1,89 @@
+---
+/**
+ * Livro aberto: capa à esquerda, folha de rosto à direita; as demais folhas
+ * (texto, sinopse, "Como adquirir") são montadas e paginadas no navegador
+ * por src/scripts/open-book.ts. Sem JavaScript, mostra a abertura inicial.
+ *
+ * Outro livro pode ser aberto sem recarregar disparando no elemento:
+ *   el.dispatchEvent(new CustomEvent('openbook:open', { detail: { slug } }))
+ * e o componente avisa com "openbook:change" (detail = livro).
+ */
+import type { ReaderBook } from '../lib/books';
+import { jsonForScript } from '../lib/books';
+
+interface Props {
+  book: ReaderBook;
+  /** "home" (vitrine) ou "reader" (página do livro, maior). */
+  size?: 'home' | 'reader';
+  /** Mostra "Página do livro →" nas últimas folhas. */
+  bookLink?: boolean;
+  id?: string;
+}
+
+const { book, size = 'home', bookLink = false, id } = Astro.props;
+const meta = [book.publisher, book.year].filter((s) => s.trim()).join(' · ');
+---
+
+<div class="ob" data-open-book data-size={size} data-book-link={String(bookLink)} id={id}>
+  <script type="application/json" data-ob-data set:html={jsonForScript(book)} />
+  <div class="ob-stage" data-ob-stage role="region" aria-roledescription="livro" aria-label={`Livro aberto: ${book.title}, de ${book.author}`}>
+    <div class="ob-board" aria-hidden="true"></div>
+    <div class="ob-edge ob-edge-l" aria-hidden="true"></div>
+    <div class="ob-edge ob-edge-r" aria-hidden="true"></div>
+    <!-- Abertura inicial (antes do script / sem JavaScript) -->
+    <div class="ob-static">
+      <div class="ob-page ob-l ob-cover">
+        <div class="ob-pg">
+          <div class="ob-run"></div>
+          <div class="ob-body">
+            {
+              book.cover ? (
+                <figure class="ob-plate">
+                  <img src={book.cover.url} alt={book.cover.alt || `Capa do livro ${book.title}`} width={book.cover.width || undefined} height={book.cover.height || undefined} decoding="async" />
+                </figure>
+              ) : (
+                <div class="ob-leather">
+                  <span class="ob-leather-t">{book.title}</span>
+                  <span class="ob-leather-a">{book.author}</span>
+                </div>
+              )
+            }
+          </div>
+          <div class="ob-folio"></div>
+        </div>
+      </div>
+      <div class="ob-page ob-r ob-title">
+        <div class="ob-pg">
+          <div class="ob-run"></div>
+          <div class="ob-body">
+            <div class="ob-tp">
+              <div class="ob-tp-author">{book.author}</div>
+              <div class="ob-tp-main">
+                <h3 class="ob-tp-title" data-long={book.title.length > 38 ? '' : undefined}>{book.title}</h3>
+                {book.subtitle && <p class="ob-tp-sub">{book.subtitle}</p>}
+                <span class="ob-orn" aria-hidden="true">❦</span>
+                {book.chairNumber && <p class="ob-tp-chair">Cadeira nº {book.chairNumber}</p>}
+              </div>
+              <div class="ob-tp-foot">{meta || 'Academia Palmarense de Letras'}</div>
+            </div>
+          </div>
+          <div class="ob-folio"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ob-controls">
+    <button class="ob-btn" type="button" data-ob-prev aria-label="Página anterior" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+    </button>
+    <span class="ob-count" data-ob-count aria-live="polite"></span>
+    <button class="ob-btn" type="button" data-ob-next aria-label="Próxima página">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+    </button>
+  </div>
+  <p class="ob-hint">Arraste o canto da página, toque nas setas ou use ← → do teclado</p>
+</div>
+
+<script>
+  import '../scripts/open-book.ts';
+</script>

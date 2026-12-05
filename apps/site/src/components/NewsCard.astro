@@ -1,0 +1,30 @@
+---
+/** Cartão de notícia usado na listagem /noticias. */
+import { formatDateLong } from '@apl/shared';
+import type { NewsData } from '../lib/api';
+import Img from './Img.astro';
+
+interface Props {
+  news: NewsData;
+}
+
+const { news } = Astro.props;
+---
+
+<a class="news-card reveal" href={`/noticias/${news.slug}`}>
+  <div class="pic">
+    {
+      news.cover ? (
+        <Img media={news.cover} variant="thumb" alt={news.cover.alt} />
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#dcc184" d="M4 3h11l5 5v13H4V3zm10 1.5V9h4.5L14 4.5zM7 12h10v1.5H7V12zm0 3h10v1.5H7V15zm0 3h7v1.5H7V18z" /></svg>
+      )
+    }
+  </div>
+  <div class="body">
+    <time class="date" datetime={news.publishedAt}>{formatDateLong(news.publishedAt)}</time>
+    <h2>{news.title}</h2>
+    {news.summary && <p>{news.summary}</p>}
+    <span class="go" aria-hidden="true">Ler notícia →</span>
+  </div>
+</a>

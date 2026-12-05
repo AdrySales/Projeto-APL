@@ -1,0 +1,74 @@
+---
+/** Insígnias — GET /pages/insignias + /insignias (lema em settings.motto) */
+import { toParagraphs } from '@apl/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import InsigniaIcon from '../components/InsigniaIcon.astro';
+import Img from '../components/Img.astro';
+import { api, setPublicCache } from '../lib/api';
+import { linkAttrs, NAV } from '../lib/site';
+
+const [{ settings, page }, insignias] = await Promise.all([api.page('insignias'), api.insignias()]);
+setPublicCache(Astro.response.headers);
+
+const label = NAV.find((n) => n.key === 'insignias')!.title;
+---
+
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="insignias">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
+
+  <section class="block">
+    <div class="wrap">
+      {
+        settings.motto.length > 0 && (
+          <div class="motto-big reveal">
+            {page.mottoEyebrow && (
+              <div class="eyebrow" style="justify-content:center;margin-bottom:1rem">
+                {page.mottoEyebrow}
+              </div>
+            )}
+            <div class="w">
+              {settings.motto.map((w, i) => (
+                <>
+                  {i > 0 && <i aria-hidden="true">◆</i>}
+                  <span>{w}</span>
+                </>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {
+        insignias.length > 0 ? (
+          <div class="insig">
+            {insignias.map((x) => (
+              <article class="ins reveal">
+                <div class="pic">
+                  {x.image ? (
+                    <Img media={x.image} variant="thumb" alt={x.image.alt || x.title} />
+                  ) : (
+                    <InsigniaIcon icon={x.icon} shortName={settings.shortName} />
+                  )}
+                </div>
+                <div class="txt">
+                  {x.tag && <div class="tag">{x.tag}</div>}
+                  <h3>{x.title}</h3>
+                  {toParagraphs(x.description).map((p) => (
+                    <p>{p}</p>
+                  ))}
+                  {x.linkUrl && (
+                    <p>
+                      <a {...linkAttrs(x.linkUrl)}>{x.linkLabel || 'Saiba mais →'}</a>
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="empty">As insígnias da Academia serão publicadas em breve.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

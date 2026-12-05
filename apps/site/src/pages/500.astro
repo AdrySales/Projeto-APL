@@ -1,0 +1,39 @@
+---
+/**
+ * Erro inesperado — em geral, a API está fora do ar ou demorou a responder.
+ * Mostra uma mensagem amigável (sem detalhes técnicos) e registra o erro no servidor.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { api, FALLBACK_SETTINGS } from '../lib/api';
+
+interface Props {
+  error: unknown;
+}
+
+console.error('[site] erro ao renderizar', Astro.url.pathname, Astro.props.error);
+
+const settings = await api.settings().catch(() => FALLBACK_SETTINGS);
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Retry-After', '30');
+---
+
+<BaseLayout settings={settings} title="Conteúdo temporariamente indisponível" noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a> › Indisponível</nav>
+      <h1>Voltamos em instantes</h1>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap error-page">
+      <div class="api-down">
+        <h2>Conteúdo temporariamente indisponível</h2>
+        <p style="color:#cdd8d1">Não foi possível carregar as informações da Academia neste momento. Por favor, tente novamente em alguns instantes.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href={Astro.url.pathname} data-no-curtain>Tentar novamente</a>
+        <a class="btn btn-ghost" href="/">Ir para o início</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

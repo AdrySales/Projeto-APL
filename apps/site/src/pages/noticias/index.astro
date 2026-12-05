@@ -1,0 +1,44 @@
+---
+/** Notícias (lista paginada) — GET /pages/noticias + /news?page=N&pageSize=12 */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import { api, notFound, setPublicCache } from '../../lib/api';
+import { NAV, parsePage } from '../../lib/site';
+
+const PAGE_SIZE = 12;
+const current = parsePage(Astro.url.searchParams.get('pagina'));
+
+const [{ settings, page }, list] = await Promise.all([api.page('noticias'), api.news(current, PAGE_SIZE)]);
+
+// Página além da última → 404
+if (list.total > 0 && current > list.totalPages) return notFound();
+setPublicCache(Astro.response.headers);
+
+const label = NAV.find((n) => n.key === 'noticias')!.title;
+const title = current > 1 ? `${label} — página ${current}` : label;
+---
+
+<BaseLayout settings={settings} title={title} description={page.hero.subtitle} current="noticias">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
+
+  <section class="block">
+    <div class="wrap">
+      {
+        list.items.length > 0 ? (
+          <>
+            <div class="news-grid">
+              {list.items.map((n) => (
+                <NewsCard news={n} />
+              ))}
+            </div>
+            <Pagination page={list.page || current} totalPages={list.totalPages} basePath="/noticias" />
+          </>
+        ) : (
+          <p class="empty">Nenhuma notícia publicada ainda.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+/** Rodapé: apresentação, navegação e contato — tudo vindo das configurações. */
+import { toParagraphs } from '@apl/shared';
+import type { SiteSettings } from '../lib/api';
+import { NAV, socialLinks, splitBrand } from '../lib/site';
+import Seal from './Seal.astro';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+const [line1, line2] = splitBrand(settings.siteName);
+const about = toParagraphs(settings.footerAbout);
+const social = socialLinks(settings);
+const copyright =
+  settings.copyright ||
+  `© ${new Date().getFullYear()} ${settings.siteName} — ${settings.shortName}. Todos os direitos reservados.`;
+---
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand" style="margin-bottom:1rem">
+          <span class="seal"><Seal logo={settings.logo} shortName={settings.shortName} /></span>
+          <span><span class="brand-title" style="color:#fff">{line1}{line2 && <br />}{line2}</span></span>
+        </div>
+        {about.map((p) => <p>{p}</p>)}
+        {
+          settings.motto.length > 0 && (
+            <p style="font-family:var(--caps);letter-spacing:.18em;color:var(--gold-light);font-size:.8rem">
+              {settings.motto.join(' · ')}
+            </p>
+          )
+        }
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          {
+            NAV.filter((n) => n.key !== 'inicio').map((n) => (
+              <li>
+                <a href={n.href}>{n.title}</a>
+              </li>
+            ))
+          }
+          <li><a href="/livros">Livros dos Apleanos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          {settings.city && <li>{settings.city}</li>}
+          {settings.address && <li>{settings.address}</li>}
+          {
+            settings.email && (
+              <li>
+                <a href={`mailto:${settings.email}`}>{settings.email}</a>
+              </li>
+            )
+          }
+          {
+            social.length > 0 && (
+              <li>
+                {social.map((l, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={l.url} target="_blank" rel="noopener">
+                      {l.name}
+                    </a>
+                  </>
+                ))}
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>{copyright}</span>
+      {settings.footerRight && <span>{settings.footerRight}</span>}
+    </div>
+  </div>
+</footer>

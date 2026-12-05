@@ -1,0 +1,23 @@
+---
+/** Medalhão giratório do hero da página inicial. */
+import type { SiteSettings } from '../lib/api';
+import Seal from './Seal.astro';
+
+interface Props {
+  text: string;
+  settings: SiteSettings;
+}
+
+const { text, settings } = Astro.props;
+const ring = (text.trim() || settings.siteName).toUpperCase();
+---
+
+<div class="medallion" aria-hidden="true">
+  <svg class="ring" viewBox="0 0 400 400">
+    <defs><path id="circ" d="M200,200 m-178,0 a178,178 0 1,1 356,0 a178,178 0 1,1 -356,0"></path></defs>
+    <circle cx="200" cy="200" r="196" fill="none" stroke="#dcc184" stroke-opacity=".35"></circle>
+    <circle cx="200" cy="200" r="160" fill="none" stroke="#dcc184" stroke-opacity=".35"></circle>
+    <text><textPath href="#circ">{ring}</textPath></text>
+  </svg>
+  <div class="core"><Seal logo={settings.logo} shortName={settings.shortName} large /></div>
+</div>

@@ -1,0 +1,32 @@
+---
+/** Faixa verde das páginas internas (migalhas + título + subtítulo). */
+import { inlineMarkup } from '@apl/shared';
+
+interface Props {
+  /** Título vindo do conteúdo da página (aceita *destaque* e quebras de linha). */
+  title?: string;
+  /** Título usado quando o campo está vazio (rótulo fixo do menu). */
+  fallbackTitle: string;
+  subtitle?: string;
+  /** Migalhas intermediárias, ex.: [{ href: '/noticias', label: 'Notícias' }]. */
+  trail?: { href: string; label: string }[];
+  /** Rótulo da página atual nas migalhas (padrão: fallbackTitle). */
+  crumb?: string;
+  titleClass?: string;
+}
+
+const { title, fallbackTitle, subtitle, trail = [], crumb, titleClass } = Astro.props;
+const html = title?.trim() ? inlineMarkup(title) : null;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="/">Início</a>
+      {trail.map((t) => <> › <a href={t.href}>{t.label}</a></>)} › <span aria-current="page">{crumb ?? fallbackTitle}</span>
+    </nav>
+    {html ? <h1 class={titleClass} set:html={html} /> : <h1 class={titleClass}>{fallbackTitle}</h1>}
+    {subtitle && <p>{subtitle}</p>}
+    <slot />
+  </div>
+</section>

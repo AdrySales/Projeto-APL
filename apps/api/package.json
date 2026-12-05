@@ -1,0 +1,46 @@
+{
+  "name": "@apl/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API REST da Academia Palmarense de Letras (Fastify + Prisma + PostgreSQL)",
+  "scripts": {
+    "dev": "dotenv -e ../../.env -- tsx watch src/server.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "db:generate": "prisma generate",
+    "db:migrate": "dotenv -e ../../.env -- prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "dotenv -e ../../.env -- tsx prisma/seed.ts",
+    "db:studio": "dotenv -e ../../.env -- prisma studio",
+    "postinstall": "prisma generate",
+    "db:import-blog": "dotenv -e ../../.env -- tsx prisma/import-blogger.ts"
+  },
+  "dependencies": {
+    "@apl/shared": "*",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@prisma/client": "~6.19.3",
+    "bcryptjs": "^3.0.3",
+    "fastify": "^5.12.8",
+    "fastify-plugin": "^6.0.1",
+    "prisma": "~6.19.3",
+    "sanitize-html": "^2.18.2",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/sanitize-html": "^2.16.2",
+    "dotenv-cli": "^11.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

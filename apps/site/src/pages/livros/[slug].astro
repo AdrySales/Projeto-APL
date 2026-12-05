@@ -1,0 +1,128 @@
+---
+/** Página do livro — GET /settings + /books/:slug (404 se não existir) */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import OpenBook from '../../components/OpenBook.astro';
+import { api, isNotFound, notFound, setPublicCache } from '../../lib/api';
+import { bookTextHtml } from '../../lib/bookText';
+import { toReaderBook } from '../../lib/books';
+import { linkAttrs } from '../../lib/site';
+
+const slug = Astro.params.slug ?? '';
+
+let data;
+try {
+  const [settings, res] = await Promise.all([api.settings(), api.bookBySlug(slug)]);
+  data = { settings, ...res };
+} catch (err) {
+  if (isNotFound(err)) return notFound();
+  throw err;
+}
+setPublicCache(Astro.response.headers);
+
+const { settings, book, prev, next } = data;
+const synopsisHtml = bookTextHtml(book.synopsis);
+const orderHtml = bookTextHtml(book.orderInfo);
+const hasBuy = Boolean(book.orderInfo.trim() || book.buyUrl.trim());
+const description = book.synopsis.trim() || `${book.title}, de ${book.author} — Livros dos Apleanos.`;
+---
+
+<BaseLayout settings={settings} title={book.title} description={description.slice(0, 300)} image={book.cover} current="acervo">
+  <PageHero
+    fallbackTitle={book.title}
+    crumb={book.title}
+    trail={[{ href: '/livros', label: 'Livros dos Apleanos' }]}
+    subtitle={book.subtitle || undefined}
+    titleClass="article-title"
+  >
+    <div class="meta">{book.author}{book.year && ` · ${book.year}`}</div>
+  </PageHero>
+
+  <section class="block books-desk" style="padding:3.6rem 0 4rem">
+    <div class="wrap">
+      <OpenBook book={toReaderBook(book)} size="reader" id="livro-aberto" />
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="book-info">
+        <div class="reveal">
+          <div class="eyebrow" style="color:var(--gold)">Sobre o livro</div>
+          <h2 style="margin-top:.4em">{book.title}</h2>
+          {synopsisHtml ? <div class="prose" set:html={synopsisHtml} /> : <p class="empty" style="text-align:left">Apresentação a publicar.</p>}
+        </div>
+        <aside class="reveal">
+          <div class="ficha">
+            <h3>Ficha do livro</h3>
+            <dl>
+              <dt>Autor</dt>
+              <dd>{book.author}</dd>
+              {
+                book.chairNumber && (
+                  <>
+                    <dt>Cadeira</dt>
+                    <dd>
+                      <a href={`/academicos#cadeira-${book.chairNumber}`}>Cadeira nº {book.chairNumber}</a>
+                    </dd>
+                  </>
+                )
+              }
+              {
+                book.publisher && (
+                  <>
+                    <dt>Edição</dt>
+                    <dd>{book.publisher}</dd>
+                  </>
+                )
+              }
+              {
+                book.year && (
+                  <>
+                    <dt>Ano</dt>
+                    <dd>{book.year}</dd>
+                  </>
+                )
+              }
+            </dl>
+          </div>
+          {
+            hasBuy && (
+              <div class="buy-box">
+                <h3>Como adquirir</h3>
+                {orderHtml && <div set:html={orderHtml} />}
+                {book.buyUrl && (
+                  <a class="btn btn-gold" {...linkAttrs(book.buyUrl)}>
+                    Adquirir o livro ↗
+                  </a>
+                )}
+              </div>
+            )
+          }
+        </aside>
+      </div>
+
+      {
+        (prev || next) && (
+          <nav class="article-nav" aria-label="Outros livros">
+            {prev && (
+              <a href={`/livros/${prev.slug}`} rel="prev">
+                <small>← Livro anterior</small>
+                <b>{prev.title}</b>
+                <span class="nav-author">{prev.author}</span>
+              </a>
+            )}
+            {next && (
+              <a class="next" href={`/livros/${next.slug}`} rel="next">
+                <small>Próximo livro →</small>
+                <b>{next.title}</b>
+                <span class="nav-author">{next.author}</span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+      <p class="more-link"><a href="/livros">← Voltar à estante</a></p>
+    </div>
+  </section>
+</BaseLayout>

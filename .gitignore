@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+apps/api/uploads/*
+!apps/api/uploads/.gitkeep
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json

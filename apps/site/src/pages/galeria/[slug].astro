@@ -1,0 +1,68 @@
+---
+/** Álbum — GET /settings + /albums/:slug (404 se não existir) */
+import { formatDateLong, toParagraphs } from '@apl/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import { api, isNotFound, notFound, setPublicCache } from '../../lib/api';
+import { eventDateIso, photoCountLabel } from '../../lib/site';
+
+const slug = Astro.params.slug ?? '';
+
+let data;
+try {
+  const [settings, res] = await Promise.all([api.settings(), api.albumBySlug(slug)]);
+  data = { settings, album: res.album };
+} catch (err) {
+  if (isNotFound(err)) return notFound();
+  throw err;
+}
+setPublicCache(Astro.response.headers);
+
+const { settings, album } = data;
+const photos = album.photos ?? [];
+const intro = toParagraphs(album.description);
+const meta = [album.date ? formatDateLong(eventDateIso(album.date)) : '', photoCountLabel(photos.length)].filter(Boolean);
+---
+
+<BaseLayout
+  settings={settings}
+  title={album.title}
+  description={intro[0] ?? `${album.title} — ${photoCountLabel(photos.length)}`}
+  image={album.cover ?? photos[0] ?? null}
+  current="acervo"
+>
+  <PageHero
+    fallbackTitle={album.title}
+    crumb={album.title}
+    trail={[
+      { href: '/acervo', label: 'Acervo' },
+      { href: '/galeria', label: 'Galeria de Fotos' },
+    ]}
+    titleClass="article-title"
+  >
+    <div class="meta">{meta.join(' · ')}</div>
+  </PageHero>
+
+  <section class="block">
+    <div class="wrap">
+      {
+        intro.length > 0 && (
+          <div class="album-intro">
+            {intro.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        )
+      }
+      {
+        photos.length > 0 ? (
+          <Gallery images={photos} title={`Fotos do álbum ${album.title}`} showTitle={false} class="album-photos" />
+        ) : (
+          <p class="empty">Este álbum ainda não tem fotos.</p>
+        )
+      }
+      <p class="more-link"><a href="/galeria">← Todos os álbuns</a></p>
+    </div>
+  </section>
+</BaseLayout>

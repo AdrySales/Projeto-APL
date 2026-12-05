@@ -1,0 +1,91 @@
+# =====================================================================
+# Produção — Academia Palmarense de Letras
+#
+# As imagens são compiladas pelo GitHub Actions e publicadas no
+# GitHub Container Registry (ghcr.io). A VPS apenas baixa e executa:
+#
+#   docker compose pull && docker compose up -d
+#
+# Variáveis: arquivo .env ao lado deste (ver .env.example e docs/DEPLOY.md)
+# =====================================================================
+name: apl
+
+x-restart: &restart
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  postgres:
+    <<: *restart
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # Limites pensados para uma VPS de 1 GB
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=30"]
+
+  api:
+    <<: *restart
+    image: ghcr.io/${GHCR_OWNER}/apl-api:${IMAGE_TAG:-latest}
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      UPLOAD_DIR: /data/uploads
+      COOKIE_SECURE: "true"
+      NODE_OPTIONS: --max-old-space-size=256
+    volumes:
+      - uploads:/data/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3333/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  site:
+    <<: *restart
+    image: ghcr.io/${GHCR_OWNER}/apl-site:${IMAGE_TAG:-latest}
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      API_INTERNAL_URL: http://api:3333
+      PUBLIC_SITE_URL: https://${SITE_DOMAIN}
+      NODE_OPTIONS: --max-old-space-size=192
+
+  web:
+    <<: *restart
+    image: ghcr.io/${GHCR_OWNER}/apl-web:${IMAGE_TAG:-latest}
+    depends_on: [api, site]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pg_data:
+  uploads:
+  caddy_data:
+  caddy_config:

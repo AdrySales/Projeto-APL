@@ -1,0 +1,27 @@
+---
+/** Foto (object-fit: cover) ou, na falta dela, as iniciais do nome. */
+import { initials, type Media } from '@apl/shared';
+
+interface Props {
+  name: string;
+  photo?: Media | null;
+  variant?: 'thumb' | 'full';
+}
+
+const { name, photo, variant = 'thumb' } = Astro.props;
+---
+
+{
+  photo ? (
+    <img
+      src={variant === 'thumb' ? photo.thumbUrl || photo.url : photo.url}
+      alt={photo.alt || name}
+      width={photo.width || undefined}
+      height={photo.height || undefined}
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <span aria-hidden="true">{initials(name)}</span>
+  )
+}

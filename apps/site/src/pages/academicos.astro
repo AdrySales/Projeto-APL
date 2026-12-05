@@ -1,0 +1,99 @@
+---
+/** Acadêmicos e Patronos — GET /pages/academicos + /chairs + /members */
+import { inlineMarkup, isChairFilled, pad2 } from '@apl/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Plenary from '../components/Plenary.astro';
+import { api, setPublicCache } from '../lib/api';
+import { NAV } from '../lib/site';
+
+const [{ settings, page }, chairs, members] = await Promise.all([
+  api.page('academicos'),
+  api.chairs(),
+  api.members(),
+]);
+setPublicCache(Astro.response.headers);
+
+const label = NAV.find((n) => n.key === 'academicos')!.title;
+const filled = chairs.filter(isChairFilled);
+---
+
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="academicos">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
+
+  <section class="block">
+    <div class="wrap">
+      <Plenary chairs={chairs} texts={page.plenary} shortName={settings.shortName} />
+    </div>
+  </section>
+
+  {
+    filled.length > 0 && (
+      <section class="block alt">
+        <div class="wrap">
+          <SectionHead eyebrow={page.patronos.eyebrow} title={page.patronos.title} subtitle={page.patronos.subtitle} />
+          <div class="patronos">
+            {filled.map((c) => (
+              <article class="patrono reveal" id={`patrono-${c.number}`}>
+                <a class="cad" href={`#cadeira-${c.number}`} data-no-curtain aria-label={`Cadeira nº ${c.number}`} style="text-decoration:none">
+                  Nº {pad2(c.number)}
+                </a>
+                {c.patronPhoto && (
+                  <img
+                    class="ph"
+                    src={c.patronPhoto.thumbUrl || c.patronPhoto.url}
+                    alt={c.patronPhoto.alt || c.patronName}
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <h3>{c.patronName || 'Patrono a completar'}</h3>
+                <div class="life">{c.patronLife || 'Patrono'}</div>
+                {c.patronBio && <p>{c.patronBio}</p>}
+                {c.patronName && c.patronFullBio.trim() && (
+                  <p>
+                    <a class="bio-link" href={`/academicos/patrono/${c.number}`}>Ler biografia completa →</a>
+                  </p>
+                )}
+                {c.occupantName && (
+                  <div class="occ">
+                    Ocupante: <b>{c.occupantName}</b>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    (members.length > 0 || page.note) && (
+      <section class="block">
+        <div class="wrap">
+          {members.length > 0 && (
+            <>
+              <SectionHead eyebrow={page.members.eyebrow} title={page.members.title} subtitle={page.members.subtitle} />
+              <div class="members">
+                {members.map((m) => (
+                  <span>
+                    {m.photo && (
+                      <img src={m.photo.thumbUrl || m.photo.url} alt="" width="28" height="28" loading="lazy" decoding="async" />
+                    )}
+                    {m.name}
+                    {m.description && <small>· {m.description}</small>}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
+          {page.note && <div class="note" set:html={inlineMarkup(page.note)} />}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

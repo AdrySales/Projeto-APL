@@ -1,0 +1,43 @@
+---
+/** Galeria dos Presidentes — GET /pages/presidentes + /presidents */
+import { inlineMarkup } from '@apl/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Portrait from '../components/Portrait.astro';
+import { api, setPublicCache } from '../lib/api';
+import { NAV } from '../lib/site';
+
+const [{ settings, page }, presidents] = await Promise.all([api.page('presidentes'), api.presidents()]);
+setPublicCache(Astro.response.headers);
+
+const label = NAV.find((n) => n.key === 'presidentes')!.title;
+---
+
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="presidentes">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
+
+  <section class="block">
+    <div class="wrap">
+      {
+        presidents.length > 0 ? (
+          <div class="gallery">
+            {presidents.map((p, i) => (
+              <div class:list={['pres reveal', { current: p.isCurrent }]}>
+                <div class="portrait">
+                  <Portrait name={p.name} photo={p.photo} />
+                  <div class="ord">{p.badge.trim() || `${i + 1}º Presidente`}</div>
+                </div>
+                <h3>{p.name}</h3>
+                {p.term && <div class="term">{p.term}</div>}
+                {p.description && <p>{p.description}</p>}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="empty">A galeria dos presidentes será publicada em breve.</p>
+        )
+      }
+      {page.note && <div class="note" set:html={inlineMarkup(page.note)} />}
+    </div>
+  </section>
+</BaseLayout>

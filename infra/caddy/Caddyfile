@@ -1,0 +1,54 @@
+# =====================================================================
+# Caddy — servidor web com HTTPS automático (Let's Encrypt)
+#   {$SITE_DOMAIN}   → site público (Astro) + /uploads
+#   {$ADMIN_DOMAIN}  → configurador (arquivos estáticos) + /api + /uploads
+# =====================================================================
+{
+	email {$ACME_EMAIL}
+}
+
+(seguranca) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# Redireciona www → domínio principal
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+{$SITE_DOMAIN} {
+	import seguranca
+	header X-Frame-Options "SAMEORIGIN"
+
+	handle /uploads/* {
+		reverse_proxy api:3333
+	}
+	handle {
+		reverse_proxy site:4321
+	}
+}
+
+{$ADMIN_DOMAIN} {
+	import seguranca
+	header X-Frame-Options "DENY"
+	# O configurador não deve aparecer em buscadores
+	header X-Robots-Tag "noindex, nofollow"
+
+	handle /api/* {
+		reverse_proxy api:3333
+	}
+	handle /uploads/* {
+		reverse_proxy api:3333
+	}
+	handle {
+		root * /srv/admin
+		try_files {path} /index.html
+		file_server
+	}
+}

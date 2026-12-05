@@ -1,0 +1,30 @@
+---
+/** Página não encontrada (também usada quando uma rota retorna 404). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { api, FALLBACK_SETTINGS } from '../lib/api';
+
+// As configurações deixam o cabeçalho/rodapé completos; se a API falhar, usa os padrões
+const settings = await api.settings().catch(() => FALLBACK_SETTINGS);
+Astro.response.status = 404;
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<BaseLayout settings={settings} title="Página não encontrada" noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a> › Página não encontrada</nav>
+      <h1>Página não encontrada</h1>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap error-page">
+      <div class="code" aria-hidden="true">404</div>
+      <h2>Esta página não está no nosso acervo</h2>
+      <p>O endereço pode ter mudado ou o conteúdo foi retirado. Que tal recomeçar pela página inicial ou ler as últimas notícias da Academia?</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/">Ir para o início →</a>
+        <a class="btn btn-ghost" href="/noticias">Ver notícias</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

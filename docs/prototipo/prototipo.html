@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia Palmarense de Letras — APLE</title>
+<meta name="description" content="Academia Palmarense de Letras — Palmares, Pernambuco. Terra dos Poetas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#0b2621; --green-800:#0f3029; --green-700:#163f35; --green-600:#1f5546;
+  --gold:#b8914b; --gold-light:#dcc184; --gold-pale:#efe2c2;
+  --ivory:#f7f2e8; --paper:#fcfaf5; --line:#e4dac6;
+  --text:#2b2720; --muted:#62594b; --wine:#7a2533;
+  --display:"Cormorant Garamond", Georgia, serif;
+  --caps:"Cinzel", Georgia, serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --radius:4px;
+  --shadow:0 18px 40px -22px rgba(11,38,33,.45);
+}
+html{font-size:112.5%;scroll-behavior:smooth}
+html.fs-1{font-size:125%} html.fs-2{font-size:137.5%}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--green-600)}
+a:hover{color:var(--wine)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;color:var(--green-800);margin:0 0 .5em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#000;padding:.6em 1em;z-index:999}
+.skip:focus{left:1rem}
+
+/* ===== Barra superior / acessibilidade ===== */
+.topbar{background:var(--green-900);color:#cfd8d2;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px;flex-wrap:wrap}
+.topbar a{color:#e7eee9;text-decoration:none}
+.topbar a:hover{color:var(--gold-light)}
+.social{display:flex;gap:.9rem;align-items:center}
+.social svg{width:19px;height:19px;fill:currentColor;vertical-align:middle}
+.a11y{display:flex;gap:.35rem;align-items:center}
+.a11y span{margin-right:.3rem;opacity:.85}
+.a11y button{font:600 .8rem var(--body);background:transparent;color:#fff;border:1px solid rgba(220,193,132,.55);border-radius:3px;min-width:36px;height:30px;cursor:pointer}
+.a11y button:hover,.a11y button[aria-pressed="true"]{background:var(--gold);color:var(--green-900);border-color:var(--gold)}
+
+/* ===== Cabeçalho ===== */
+header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;transition:box-shadow .3s}
+header.site.scrolled{box-shadow:0 6px 24px -14px rgba(0,0,0,.35)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:inherit;cursor:pointer}
+.brand .seal{width:58px;height:58px;flex:none}
+.brand-title{font-family:var(--caps);font-size:1.02rem;letter-spacing:.08em;color:var(--green-800);line-height:1.2}
+.brand-sub{font-family:var(--display);font-style:italic;font-size:1rem;color:var(--muted)}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:.2rem;flex-wrap:wrap}
+nav.main a{display:block;font-family:var(--caps);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--green-800);padding:.7rem .75rem;position:relative}
+nav.main a::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:.35rem;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav.main a:hover::after,nav.main a[aria-current="page"]::after{transform:scaleX(1)}
+nav.main a[aria-current="page"]{color:var(--wine)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:3px;padding:.5rem .8rem;font:600 .85rem var(--caps);color:var(--green-800);cursor:pointer}
+
+/* ===== Selo (SVG) ===== */
+.seal-img{width:100%;height:100%;object-fit:contain}
+
+/* ===== Hero ===== */
+.hero{position:relative;background:radial-gradient(ellipse at 70% 30%,#1d5a49 0%,var(--green-800) 45%,var(--green-900) 100%);color:#f1ece0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23dcc184' stroke-opacity='.07'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23dcc184' fill-opacity='.08'/%3E%3C/svg%3E");}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:5.5rem 0 6rem}
+.eyebrow{font-family:var(--caps);letter-spacing:.22em;font-size:.78rem;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--gold-light)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:500;margin:.4em 0 .3em}
+.hero h1 em{color:var(--gold-light);font-style:italic}
+.hero p.lead{font-size:1.18rem;max-width:34em;color:#d9e2dc}
+.motto{display:flex;gap:1rem;align-items:center;font-family:var(--caps);letter-spacing:.2em;color:var(--gold-light);font-size:.9rem;margin:1.6rem 0 2.2rem;flex-wrap:wrap}
+.motto i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--caps);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:2px;text-decoration:none;cursor:pointer;border:1px solid var(--gold);transition:all .3s}
+.btn-gold{background:var(--gold);color:var(--green-900)}
+.btn-gold:hover{background:var(--gold-light);color:var(--green-900)}
+.btn-ghost{color:#fff;background:transparent}
+.btn-ghost:hover{background:rgba(220,193,132,.12);color:#fff}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* Medalhão giratório */
+.medallion{position:relative;width:min(400px,80vw);aspect-ratio:1;margin-inline:auto}
+.medallion .ring{position:absolute;inset:0;animation:spin 80s linear infinite}
+.medallion .ring text{font-family:var(--caps);font-size:15.5px;letter-spacing:4.2px;fill:var(--gold-light)}
+.medallion .core{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,#efe4cc 70%);box-shadow:0 0 0 2px var(--gold),0 0 0 10px rgba(184,145,75,.18),0 30px 60px -20px rgba(0,0,0,.6);display:grid;place-items:center;overflow:hidden}
+.medallion .core img{width:82%;height:82%;object-fit:contain}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.stats{background:var(--green-900);border-top:1px solid rgba(220,193,132,.25)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:1.8rem 1rem;text-align:center;border-right:1px solid rgba(220,193,132,.18);color:#cfd8d2}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-size:2.6rem;font-weight:600;color:var(--gold-light);line-height:1}
+.stat span{font-family:var(--caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* ===== Seções genéricas ===== */
+section.block{padding:5rem 0}
+section.alt{background:var(--ivory)}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 3.2rem}
+.sec-head .eyebrow{justify-content:center;color:var(--gold)}
+.sec-head .eyebrow::after{content:"";width:42px;height:1px;background:var(--gold)}
+.sec-head .eyebrow::before{background:var(--gold)}
+.sec-head h2{font-size:clamp(2.1rem,4vw,3.1rem);margin-top:.4em}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+.flourish{display:block;margin:1rem auto 0;width:180px;height:18px}
+
+/* Página interna — cabeçalho */
+.page-hero{background:linear-gradient(180deg,var(--green-800),var(--green-900));color:#e7eee9;padding:4rem 0 3.4rem;position:relative;overflow:hidden}
+.page-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;border:1px solid rgba(220,193,132,.2);border-radius:50%;box-shadow:0 0 0 30px rgba(220,193,132,.04),0 0 0 60px rgba(220,193,132,.03)}
+.page-hero h1{color:#fff;font-size:clamp(2.3rem,5vw,3.6rem);font-weight:500;margin:.35em 0 .2em}
+.page-hero p{max-width:44em;color:#cdd8d1;font-size:1.1rem;margin:0}
+.crumbs{font-size:.85rem;color:#a9bab1}
+.crumbs a{color:var(--gold-light);text-decoration:none;cursor:pointer}
+
+/* Páginas (SPA) */
+.page{display:none}
+.page.active{display:block;animation:pageIn .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.curtain{position:fixed;inset:0;background:var(--green-900);z-index:200;transform:scaleY(0);transform-origin:top;pointer-events:none}
+.curtain.go{animation:curtain .75s cubic-bezier(.7,0,.3,1)}
+.curtain::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--gold)}
+@keyframes curtain{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Sobre (home) */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about p:first-of-type::first-letter{font-family:var(--display);float:left;font-size:4.6rem;line-height:.8;padding:.35rem .6rem 0 0;color:var(--wine);font-weight:700}
+.framed{position:relative;padding:14px;background:#fff;box-shadow:var(--shadow)}
+.framed::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);pointer-events:none}
+.framed img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--ivory)}
+.framed figcaption{font-size:.85rem;color:var(--muted);font-style:italic;padding-top:.6rem;text-align:center}
+.quote{border-left:3px solid var(--gold);padding:.4rem 0 .4rem 1.4rem;margin:1.8rem 0;font-family:var(--display);font-size:1.45rem;font-style:italic;color:var(--green-700);line-height:1.4}
+
+/* Cartões das abas */
+.portal{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+.portal a{background:#fff;border:1px solid var(--line);padding:2rem 1.3rem 1.7rem;text-decoration:none;color:var(--text);text-align:center;position:relative;transition:transform .35s,box-shadow .35s,border-color .35s;cursor:pointer}
+.portal a:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold)}
+.portal .ico{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:var(--green-800);color:var(--gold-light)}
+.portal .ico svg{width:30px;height:30px}
+.portal h3{font-size:1.35rem;margin-bottom:.3rem}
+.portal p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* Notícias */
+.news{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem}
+.news-feature{background:var(--green-800);color:#e7eee9;display:grid;grid-template-rows:auto 1fr}
+.news-feature img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--green-700)}
+.news-feature .body{padding:2rem}
+.news-feature h3{color:#fff;font-size:1.7rem}
+.news-feature a{color:var(--gold-light)}
+.date{font-family:var(--caps);font-size:.72rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.news-list{display:flex;flex-direction:column}
+.news-list a{display:block;padding:1.15rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.news-list a:first-child{padding-top:0}
+.news-list h4{font-family:var(--display);font-size:1.28rem;font-weight:600;margin:.2rem 0 0;color:var(--green-800);line-height:1.25}
+.news-list a:hover h4{color:var(--wine)}
+
+/* Redes */
+.follow{background:var(--green-900);color:#e7eee9;text-align:center}
+.follow h2{color:#fff}
+.follow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.follow-grid a{border:1px solid rgba(220,193,132,.35);padding:1.6rem 1rem;color:#fff;text-decoration:none;transition:background .3s}
+.follow-grid a:hover{background:rgba(220,193,132,.1);color:#fff}
+.follow-grid svg{width:30px;height:30px;fill:var(--gold-light);margin-bottom:.6rem}
+.follow-grid b{display:block;font-family:var(--caps);letter-spacing:.1em;font-size:.85rem}
+.follow-grid small{color:#a9bab1;font-size:.8rem;word-break:break-all}
+
+/* ===== Acadêmicos — Plenário ===== */
+.plenary-wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:2.5rem;align-items:start}
+.plenary{background:#fff;border:1px solid var(--line);padding:1.5rem 1.2rem 1rem;box-shadow:var(--shadow)}
+.plenary svg{width:100%;height:auto;display:block}
+.seat{cursor:pointer}
+.seat circle{fill:#f1ebdd;stroke:#cbbd9f;stroke-width:1.2;transition:all .25s}
+.seat text{font-family:var(--body);font-size:11px;font-weight:600;fill:#8a7d66;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.seat.known circle{fill:var(--green-700);stroke:var(--gold)}
+.seat.known text{fill:#fff}
+.seat:hover circle,.seat:focus circle{fill:var(--gold);stroke:var(--green-900);r:17}
+.seat:hover text,.seat:focus text{fill:var(--green-900)}
+.seat.selected circle{fill:var(--wine);stroke:var(--gold);stroke-width:2.5}
+.seat.selected text{fill:#fff}
+.seat:focus{outline:none}
+.legend{display:flex;gap:1.4rem;justify-content:center;font-size:.85rem;color:var(--muted);margin-top:.6rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:.4rem}
+.chair-card{background:var(--green-800);color:#e7eee9;padding:2.2rem;position:sticky;top:110px;min-height:380px}
+.chair-card .num{font-family:var(--display);font-size:5rem;line-height:1;color:var(--gold-light);font-weight:600}
+.chair-card .lbl{font-family:var(--caps);font-size:.72rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-top:1.2rem}
+.chair-card h3{color:#fff;font-size:1.75rem;margin:.15rem 0 .2rem}
+.chair-card p{color:#cdd8d1;font-size:1rem}
+.chair-card .hint{font-style:italic;color:#a9bab1}
+
+.patronos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.patrono{background:#fff;border:1px solid var(--line);padding:1.8rem;position:relative;transition:box-shadow .3s}
+.patrono:hover{box-shadow:var(--shadow)}
+.patrono .cad{position:absolute;top:-1px;right:1.4rem;background:var(--green-800);color:var(--gold-light);font-family:var(--caps);font-size:.75rem;letter-spacing:.1em;padding:.5rem .7rem 1rem;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.patrono h3{font-size:1.55rem;padding-right:4.5rem;margin-bottom:.1rem}
+.patrono .life{font-family:var(--caps);font-size:.75rem;letter-spacing:.1em;color:var(--gold)}
+.patrono p{font-size:.98rem;margin:.7rem 0}
+.patrono .occ{border-top:1px dashed var(--line);padding-top:.8rem;font-size:.9rem;color:var(--muted)}
+.patrono .occ b{color:var(--green-800)}
+
+.members{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.members span{background:#fff;border:1px solid var(--line);padding:.45rem 1rem;border-radius:999px;font-size:.95rem}
+.note{background:var(--gold-pale);border-left:4px solid var(--gold);padding:1rem 1.3rem;font-size:.92rem;color:#5a4a2a;margin-top:2rem}
+
+/* ===== Presidentes ===== */
+.gallery{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2rem}
+.pres{text-align:center}
+.portrait{width:190px;height:240px;margin:0 auto 1.2rem;border-radius:50%/50%;position:relative;background:radial-gradient(circle at 40% 30%,#2a6a57,var(--green-900));display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold),0 0 0 14px #fff,0 0 0 15px var(--gold-light),var(--shadow);transition:transform .4s}
+.pres:hover .portrait{transform:scale(1.04) rotate(-1deg)}
+.portrait span{font-family:var(--display);font-size:3.4rem;color:var(--gold-light);font-weight:600;letter-spacing:.04em}
+.portrait .ord{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--wine);color:#fff;font-family:var(--caps);font-size:.72rem;letter-spacing:.1em;padding:.35rem .9rem;white-space:nowrap}
+.pres h3{font-size:1.5rem;margin:1.4rem 0 .1rem}
+.pres .term{font-family:var(--caps);letter-spacing:.14em;color:var(--gold);font-size:.85rem}
+.pres p{font-size:.95rem;color:var(--muted);max-width:22em;margin:.5rem auto 0}
+.pres.current .portrait{background:radial-gradient(circle at 40% 30%,#8a3242,#4a121c)}
+.pres.current .portrait .ord{background:var(--gold);color:var(--green-900)}
+
+/* ===== Diretoria ===== */
+.board-top{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:1.5rem}
+.board-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+.member{background:#fff;border:1px solid var(--line);padding:1.6rem 1.2rem;text-align:center;border-top:3px solid var(--gold)}
+.member .av{width:84px;height:84px;margin:0 auto .9rem;border-radius:50%;background:var(--ivory);border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-size:1.8rem;color:var(--green-700);font-weight:600}
+.member .role{font-family:var(--caps);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--wine)}
+.member h3{font-size:1.25rem;margin:.3rem 0 0}
+.member small{display:block;color:var(--muted);font-size:.85rem;margin-top:.3rem}
+.board-top .member{display:flex;gap:1.4rem;align-items:center;text-align:left;padding:1.8rem}
+.board-top .member .av{width:110px;height:110px;margin:0;font-size:2.4rem;flex:none;background:var(--green-800);color:var(--gold-light)}
+.board-top .member h3{font-size:1.65rem}
+.councils{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.council{background:var(--ivory);padding:1.6rem 1.8rem;border:1px solid var(--line)}
+.council h3{font-size:1.35rem}
+.council ul{margin:0;padding-left:1.1rem}
+.council li{margin:.25rem 0}
+details.past{background:#fff;border:1px solid var(--line);margin-top:.8rem}
+details.past summary{cursor:pointer;padding:1.1rem 1.4rem;font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--green-800);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.past summary::after{content:"+";font-family:var(--body);color:var(--gold);font-size:1.5rem}
+details.past[open] summary::after{content:"−"}
+details.past .inner{padding:0 1.4rem 1.3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.4rem 1.5rem;font-size:.95rem}
+details.past .inner b{color:var(--wine);font-weight:600}
+.photo-strip{margin-top:3rem}
+
+/* ===== Insígnias ===== */
+.insig{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+.ins{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;overflow:hidden;transition:box-shadow .3s}
+.ins:hover{box-shadow:var(--shadow)}
+.ins .pic{background:radial-gradient(circle,#fff 0%,var(--ivory) 100%);display:grid;place-items:center;padding:1.2rem;border-right:1px solid var(--line)}
+.ins .pic img{max-height:220px;object-fit:contain}
+.ins .pic svg{width:120px;height:120px}
+.ins .txt{padding:1.7rem}
+.ins h3{font-size:1.6rem}
+.ins .tag{font-family:var(--caps);font-size:.7rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.ins p{font-size:.98rem;margin:.6rem 0 0}
+.motto-big{text-align:center;padding:3rem 1rem;background:var(--green-800);color:#fff;margin-bottom:2.5rem;position:relative}
+.motto-big .w{display:flex;justify-content:center;gap:2.2rem;flex-wrap:wrap;font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);font-style:italic;color:var(--gold-light)}
+.motto-big .w i{font-style:normal;color:var(--gold);font-size:.5em;align-self:center}
+
+/* ===== Histórico ===== */
+.timeline{position:relative;max-width:980px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--gold-light),var(--gold));transform:translateX(-50%)}
+.tl{position:relative;width:50%;padding:0 3rem 2.8rem}
+.tl:nth-child(odd){margin-left:0;text-align:right}
+.tl:nth-child(even){margin-left:50%}
+.tl::before{content:"";position:absolute;top:.45rem;width:18px;height:18px;background:var(--paper);border:3px solid var(--gold);transform:rotate(45deg)}
+.tl:nth-child(odd)::before{right:-10px}
+.tl:nth-child(even)::before{left:-10px}
+.tl .yr{font-family:var(--display);font-size:2.4rem;font-weight:700;color:var(--wine);line-height:1}
+.tl h3{font-size:1.45rem;margin:.3rem 0}
+.tl p{margin:0;font-size:.98rem;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+.city{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+
+/* ===== Rodapé ===== */
+footer{background:var(--green-900);color:#b9c7bf;padding:4rem 0 1.5rem;font-size:.95rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
+footer h4{font-family:var(--caps);letter-spacing:.14em;font-size:.82rem;color:var(--gold-light);margin:0 0 1rem;font-weight:500}
+footer a{color:#e7eee9;text-decoration:none}
+footer a:hover{color:var(--gold-light)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:.4rem 0}
+.copy{border-top:1px solid rgba(220,193,132,.2);margin-top:3rem;padding-top:1.4rem;display:flex;justify-content:space-between;font-size:.82rem;flex-wrap:wrap;gap:1rem}
+.totop{position:fixed;right:1.2rem;bottom:1.2rem;width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--green-900);border:0;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* ===== Alto contraste ===== */
+body.hc{--paper:#fff;--ivory:#fff;--text:#000;--muted:#1a1a1a;--line:#000;--green-800:#000;--green-900:#000;--green-700:#000;--wine:#000;--gold:#000;--gold-light:#ffeb3b}
+body.hc .hero,body.hc .page-hero,body.hc .stats,body.hc .follow,body.hc footer,body.hc .chair-card,body.hc .news-feature,body.hc .motto-big{background:#000!important}
+body.hc a{text-decoration:underline}
+
+/* ===== Responsivo ===== */
+@media (max-width:1080px){
+  .portal{grid-template-columns:repeat(3,1fr)}
+  .board-grid{grid-template-columns:repeat(3,1fr)}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:.5rem 4vw 1rem}
+  nav.main a{font-size:.9rem;padding:.9rem .4rem;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+}
+@media (max-width:820px){
+  .hero .wrap,.about,.news,.plenary-wrap,.insig,.city,.foot,.board-top,.councils{grid-template-columns:1fr}
+  .hero .wrap{padding:3.5rem 0 4rem;gap:2rem}
+  .medallion{width:min(300px,70vw)}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .portal,.board-grid,.follow-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:1fr 1fr}
+  .ins{grid-template-columns:1fr}
+  .ins .pic{border-right:0;border-bottom:1px solid var(--line)}
+  .chair-card{position:static;min-height:0}
+  .timeline::before{left:12px}
+  .tl,.tl:nth-child(even){width:100%;margin-left:0;text-align:left;padding:0 0 2.4rem 2.8rem}
+  .tl:nth-child(odd){text-align:left}
+  .tl:nth-child(odd)::before,.tl:nth-child(even)::before{left:3px;right:auto}
+  .topbar .a11y span,.topbar .social a[href^="mailto"]{display:none}
+}
+@media (max-width:520px){
+  .portal,.board-grid,.gallery,.follow-grid{grid-template-columns:1fr}
+  .brand-title{font-size:.85rem}
+  .brand .seal{width:46px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="social" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/academiapalmarensedeletras" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.2 1.2 0 1 0 0 2.3 1.2 1.2 0 0 0 0-2.3z"/></svg></a>
+      <a href="https://www.facebook.com/academiapalmarensedeletras" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+      <a href="https://www.youtube.com/@academiapalmarensedeletras5602" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a href="mailto:academiapalmarensedeletras@gmail.com">academiapalmarensedeletras@gmail.com</a>
+    </div>
+    <div class="a11y" role="group" aria-label="Acessibilidade">
+      <span>Acessibilidade:</span>
+      <button type="button" data-fs="-1" aria-label="Diminuir letra">A−</button>
+      <button type="button" data-fs="0" aria-label="Letra normal">A</button>
+      <button type="button" data-fs="1" aria-label="Aumentar letra">A+</button>
+      <button type="button" id="hcBtn" aria-pressed="false" aria-label="Alto contraste">◐</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="site" id="header">
+  <div class="wrap head-row">
+    <a class="brand" data-go="inicio" href="#inicio" aria-label="Academia Palmarense de Letras — Início">
+      <span class="seal" data-seal></span>
+      <span>
+        <span class="brand-title">Academia Palmarense<br>de Letras</span><br>
+        <span class="brand-sub">Palmares · Terra dos Poetas</span>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main" id="mainNav" aria-label="Menu principal">
+      <ul>
+        <li><a href="#inicio" data-go="inicio">Início</a></li>
+        <li><a href="#academicos" data-go="academicos">Acadêmicos e Patronos</a></li>
+        <li><a href="#presidentes" data-go="presidentes">Galeria dos Presidentes</a></li>
+        <li><a href="#diretoria" data-go="diretoria">Diretoria Executiva</a></li>
+        <li><a href="#insignias" data-go="insignias">Insígnias</a></li>
+        <li><a href="#historico" data-go="historico">Histórico</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- =================================================== INÍCIO -->
+<div class="page" id="p-inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Fundada em 9 de maio de 2014</div>
+        <h1>Onde a palavra<br>da <em>Mata Sul</em><br>se torna memória.</h1>
+        <p class="lead">A Academia Palmarense de Letras preserva e celebra o patrimônio literário de Palmares — a Terra dos Poetas — e das cidades da Mata Sul de Pernambuco.</p>
+        <div class="motto"><span>Respeito</span><i></i><span>Amor</span><i></i><span>Harmonia</span></div>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="#academicos" data-go="academicos">Conheça os Acadêmicos →</a>
+          <a class="btn btn-ghost" href="#historico" data-go="historico">Nossa História</a>
+        </div>
+      </div>
+      <div class="medallion" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 400 400">
+          <defs><path id="circ" d="M200,200 m-178,0 a178,178 0 1,1 356,0 a178,178 0 1,1 -356,0"/></defs>
+          <circle cx="200" cy="200" r="196" fill="none" stroke="#dcc184" stroke-opacity=".35"/>
+          <circle cx="200" cy="200" r="160" fill="none" stroke="#dcc184" stroke-opacity=".35"/>
+          <text><textPath href="#circ">ACADEMIA PALMARENSE DE LETRAS ✦ PALMARES ✦ PERNAMBUCO ✦ MMXIV ✦</textPath></text>
+        </svg>
+        <div class="core" data-seal="big"></div>
+      </div>
+    </div>
+  </section>
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b data-count="2014">2014</b><span>Ano de fundação</span></div>
+      <div class="stat"><b data-count="40">40</b><span>Cadeiras efetivas</span></div>
+      <div class="stat"><b data-count="25">25</b><span>Cadeiras de Palmares</span></div>
+      <div class="stat"><b data-count="15">15</b><span>Cadeiras da Mata Sul</span></div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--gold)">A Academia</div>
+        <h2 style="font-size:2.6rem;margin-top:.4em">Guardiã do patrimônio literário de Palmares</h2>
+        <p>A Academia Palmarense de Letras — APLE — é uma entidade cultural sem fins lucrativos dedicada à preservação do patrimônio imaterial literário de Palmares e da região. Reúne escritores, poetas, cordelistas, historiadores e educadores comprometidos com a palavra escrita.</p>
+        <p>Seu quadro é formado por quarenta cadeiras efetivas: vinte e cinco destinadas a acadêmicos nascidos ou residentes em Palmares e quinze reservadas a representantes das demais cidades da Mata Sul pernambucana. Cada cadeira homenageia um patrono que contribuiu para a cultura local e regional.</p>
+        <div class="quote">Palmares, berço de Ascenso Ferreira, continua a dar voz aos seus poetas.</div>
+        <a class="btn btn-gold" href="#historico" data-go="historico">Leia o Histórico →</a>
+      </div>
+      <figure class="framed reveal" style="margin:0">
+        <img data-img="diretoria" alt="Acadêmicos da Academia Palmarense de Letras reunidos">
+        <figcaption>Acadêmicos da APLE em sessão — imagem do acervo da Academia</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Explore</div>
+        <h2>A Academia em cinco salas</h2>
+        <p>Percorra a memória, os símbolos e as pessoas que fazem a APLE.</p>
+      </div>
+      <div class="portal" id="portal"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Notícias</div>
+        <h2>Acontece na Academia</h2>
+      </div>
+      <div class="news">
+        <article class="news-feature reveal">
+          <img data-img="eleicao" alt="Assembleia de eleição da nova diretoria da APLE">
+          <div class="body">
+            <div class="date">30 de novembro de 2026</div>
+            <h3>APLE elege Janilson Sales presidente para o biênio 2026–2028</h3>
+            <p>Em chapa única, a nova Diretoria Executiva foi eleita com 25 votos favoráveis, em votação presencial e eletrônica. A data da posse será divulgada em breve.</p>
+            <a href="https://academiapalmarensedeletras.blogspot.com/2026/11/academia-palmarense-de-letras-aple.html" target="_blank" rel="noopener">Ler a notícia completa →</a>
+          </div>
+        </article>
+        <div class="news-list reveal">
+          <a href="https://academiapalmarensedeletras.blogspot.com/" target="_blank" rel="noopener"><span class="date">Setembro de 2026</span><h4>“Ecclesia” — nova obra do diácono José Durán y Durán</h4></a>
+          <a href="https://academiapalmarensedeletras.blogspot.com/2025/12/noite-simples-e-de-homenagens-na.html" target="_blank" rel="noopener"><span class="date">Dezembro de 2025</span><h4>Noite de homenagens na confraternização da APLE e entrega do Certificado Jaorish Teles</h4></a>
+          <a href="https://academiapalmarensedeletras.blogspot.com/" target="_blank" rel="noopener"><span class="date">Novembro de 2025</span><h4>Semana do Cordelista movimenta o Espaço Pasárgada</h4></a>
+          <a href="https://academiapalmarensedeletras.blogspot.com/" target="_blank" rel="noopener"><span class="date">Setembro de 2025</span><h4>Teatro Cinema Apolo recebe o 1º tributo ao poeta Juareiz Correya</h4></a>
+          <a href="https://academiapalmarensedeletras.blogspot.com/" target="_blank" rel="noopener"><span class="date">Agosto de 2025</span><h4>Acadêmico lança livro na sede da APLE e faz palestra sobre o folclore</h4></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block follow">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center">Acompanhe</div>
+      <h2 style="font-size:2.6rem;margin-top:.4em">A Academia nas redes</h2>
+      <div class="follow-grid">
+        <a href="https://www.instagram.com/academiapalmarensedeletras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.2 1.2 0 1 0 0 2.3 1.2 1.2 0 0 0 0-2.3z"/></svg><b>Instagram</b><small>@academiapalmarensedeletras</small></a>
+        <a href="https://www.facebook.com/academiapalmarensedeletras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg><b>Facebook</b><small>/academiapalmarensedeletras</small></a>
+        <a href="https://www.youtube.com/@academiapalmarensedeletras5602" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><b>YouTube</b><small>Sessões e eventos em vídeo</small></a>
+        <a href="https://academiapalmarensedeletras.blogspot.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4V3zm10 1.5V9h4.5L14 4.5zM7 12h10v1.5H7V12zm0 3h10v1.5H7V15zm0 3h7v1.5H7V18z"/></svg><b>Blog</b><small>Arquivo de notícias e atas</small></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================== ACADÊMICOS -->
+<div class="page" id="p-academicos">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a data-go="inicio">Início</a> › Acadêmicos e Patronos</div>
+      <h1>Acadêmicos e Patronos</h1>
+      <p>Quarenta cadeiras, quarenta patronos. Toque em uma cadeira do plenário para conhecer quem a ocupa e a quem ela presta homenagem.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="plenary-wrap">
+        <div class="plenary">
+          <svg id="plenarySvg" viewBox="0 0 600 315" role="group" aria-label="Plenário com as 40 cadeiras da Academia"></svg>
+          <div class="legend">
+            <span><i style="background:var(--green-700);border:1px solid var(--gold)"></i>Cadeira com dados publicados</span>
+            <span><i style="background:#f1ebdd;border:1px solid #cbbd9f"></i>Dados a completar</span>
+            <span><i style="background:var(--wine)"></i>Selecionada</span>
+          </div>
+        </div>
+        <aside class="chair-card" id="chairCard" aria-live="polite">
+          <div class="lbl">Plenário da APLE</div>
+          <h3>Escolha uma cadeira</h3>
+          <p class="hint">Clique ou toque em qualquer número do plenário ao lado para ver o acadêmico ocupante e seu patrono.</p>
+          <p>As cadeiras em verde já têm informações publicadas pela Academia.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Patronos</div>
+        <h2>Os nomes que nos inspiram</h2>
+        <p>Personalidades que construíram a cultura de Palmares e da Mata Sul e hoje dão nome às cadeiras da Academia.</p>
+      </div>
+      <div class="patronos" id="patronos"></div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Quadro acadêmico</div>
+        <h2>Membros da Academia</h2>
+        <p>Acadêmicos que participam ativamente da vida da APLE.</p>
+      </div>
+      <div class="members" id="members"></div>
+      <div class="note"><b>Nota do protótipo:</b> o quadro completo das 40 cadeiras (ocupantes e patronos) ainda não está publicado no blog. Os campos marcados “a completar” devem ser preenchidos com a lista oficial da Secretaria.</div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================== PRESIDENTES -->
+<div class="page" id="p-presidentes">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a data-go="inicio">Início</a> › Galeria dos Presidentes</div>
+      <h1>Galeria dos Presidentes</h1>
+      <p>Os acadêmicos que conduziram a Academia Palmarense de Letras desde a sua fundação.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="gallery" id="gallery"></div>
+      <div class="note"><b>Nota do protótipo:</b> os retratos com iniciais são provisórios — substituir pelas fotografias oficiais de cada presidente.</div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================== DIRETORIA -->
+<div class="page" id="p-diretoria">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a data-go="inicio">Início</a> › Diretoria Executiva</div>
+      <h1>Diretoria Executiva</h1>
+      <p>Biênio 2026–2028 — eleita em Assembleia Geral em 28 de novembro de 2026.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap" id="board"></div>
+  </section>
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Memória</div>
+        <h2>Diretorias anteriores</h2>
+      </div>
+      <div id="pastBoards"></div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================== INSÍGNIAS -->
+<div class="page" id="p-insignias">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a data-go="inicio">Início</a> › Insígnias</div>
+      <h1>Insígnias</h1>
+      <p>Os símbolos, as vestes e as honrarias que expressam a identidade da Academia Palmarense de Letras.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="motto-big reveal">
+        <div class="eyebrow" style="justify-content:center;margin-bottom:1rem">Lema da Academia</div>
+        <div class="w"><span>Respeito</span><i>◆</i><span>Amor</span><i>◆</i><span>Harmonia</span></div>
+      </div>
+      <div class="insig" id="insig"></div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================== HISTÓRICO -->
+<div class="page" id="p-historico">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a data-go="inicio">Início</a> › Histórico</div>
+      <h1>Histórico</h1>
+      <p>Da fundação, em 2014, aos dias de hoje: a trajetória de uma Academia nascida na Terra dos Poetas.</p>
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="wrap city">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--gold)">Palmares</div>
+        <h2 style="font-size:2.5rem;margin-top:.4em">A Terra dos Poetas</h2>
+        <p>Na Mata Sul de Pernambuco, Palmares tem uma longa tradição literária — foi berço do poeta modernista Ascenso Ferreira e de gerações de jornalistas, cordelistas e escritores que fizeram da cidade a “Terra dos Poetas”.</p>
+        <p>Foi para dar continuidade a essa herança que, em 9 de maio de 2014, nasceu a Academia Palmarense de Letras: uma instituição dedicada a reunir os escritores da cidade e da região, preservar a obra de seus antecessores e estimular novas vozes.</p>
+      </div>
+      <figure class="framed reveal" style="margin:0">
+        <img data-img="posse2016" alt="Posse da primeira diretoria da Academia Palmarense de Letras">
+        <figcaption>Primeiros anos da Academia — acervo APLE</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Linha do tempo</div>
+        <h2>Marcos da nossa história</h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand" style="margin-bottom:1rem">
+          <span class="seal" data-seal></span>
+          <span><span class="brand-title" style="color:#fff">Academia Palmarense<br>de Letras</span></span>
+        </div>
+        <p>Entidade cultural sem fins lucrativos dedicada à preservação do patrimônio literário de Palmares e da Mata Sul de Pernambuco.</p>
+        <p style="font-family:var(--caps);letter-spacing:.18em;color:var(--gold-light);font-size:.8rem">Respeito · Amor · Harmonia</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#academicos" data-go="academicos">Acadêmicos e Patronos</a></li>
+          <li><a href="#presidentes" data-go="presidentes">Galeria dos Presidentes</a></li>
+          <li><a href="#diretoria" data-go="diretoria">Diretoria Executiva</a></li>
+          <li><a href="#insignias" data-go="insignias">Insígnias</a></li>
+          <li><a href="#historico" data-go="historico">Histórico</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>Palmares — Pernambuco</li>
+          <li><a href="mailto:academiapalmarensedeletras@gmail.com">academiapalmarensedeletras@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/academiapalmarensedeletras" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/academiapalmarensedeletras" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.youtube.com/@academiapalmarensedeletras5602" target="_blank" rel="noopener">YouTube</a> · <a href="https://academiapalmarensedeletras.blogspot.com" target="_blank" rel="noopener">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Academia Palmarense de Letras — APLE. Todos os direitos reservados.</span>
+      <span>Palmares · Pernambuco · Brasil</span>
+    </div>
+  </div>
+</footer>
+<button class="totop" id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+/* ================== IMAGENS (acervo do blog da APLE) ================== */
+const IMG = {
+  logo: "https://blogger.googleusercontent.com/img/a/AVvXsEhFppAy-YFXVVYdCZvvPO1ElJzcpAkv6UlyJIJ66kgLCT2pKxQBuNvcuHkCqmT1kP1Crvx28jFj4FdoMpNJuuaLEfNentiyMTDzpgsC2ZL_T1ylMZxc-uiGeicpdnE4jnzzZdL4OywfIu5h9y2XDhhHA-ORyJikh5KPFti2Z07lhrj_4Nz0-u-pFKSk=s1020",
+  fardao: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhO_fSlpz6mgqTWgof0Gjrmmqrf0sUPxn6adBLKqyyaXFPq55-ucRm-Qtq1JkuW7WPywztd1IBzBhSlaGO_Ul4ruYRqTOPBmJmkgYropSnjFhcLtdBWcGjSsjZ7X-1lMo85t3RJhf3_964/s640/Fard%25C3%25A3o+da+APLE.jpg",
+  ascenso: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyAhHF-mPkxsjCDrWegwqYP1nFMBzQS1iY__g3EVh3WhFS1oYb7XLQV7haHEKsAUwvNlVQCwE2ZA4P1dK8yOx20Kj9c2FTpJKz3m37qZCTbu1_BPVwIpuD_Jw3z1hurcORoprWYhiPmH4/s320/COMENDA+ASCENSO+FERREIRA.JPG",
+  severiano: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqvDporUUuvt0alarXt5vJ4FlF4jsamBbHouUsnUIMDSr_pDnkD3HNqvT8xozOjfL09hV_RjM0HO-3M2K4_fbfM_IN0PEHiI6ifm3db9uPU52WcITo-IeJqlXtIG5PA_xl9cC0p-1mN84/s320/COMENDA+Severiano+Lins_02.jpg",
+  diretoria: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBURS6vePRhyBXuLm5v1T1YTLupYTOcDim-g8Z89kFgneFcIMoXQo7Je4UqWj5RbnJ-m4WBgefyruK84rtAoUZHpww5QJqwEXM_GNmpvqbAAONCUnkaIvFpgpmfY68-hemxm3NKqe41_-mQQrkuSe0L7POzFaV_oF8tRiwdeeaZHYbMwbXAq-dtVX2/s1080/FB_IMG_1673732636756.jpg",
+  eleicao: "https://lh3.googleusercontent.com/-hBzUsUr86mk/aw2KIFFcUPI/AAAAAAAAEe0/Exi89Gjgm5M2RJFPUopno2rV5zKDYiL9wCNcBGAsYHQ/image.png",
+  posse2016: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5LvJ9acpXnKoZYfaRGNl5XHLga81ot6VY4SCTCLMJc_2AogeovM3UdiS-sFG4ggvP0LcdYUUD0Wk0-uarm62sbpb7_LGRjZl9uNZAiGscI-Vfx35UeQ8leiQX8dz6-_lGekrL-N-094/s1600/11252166_1611607545745439_7330775958051778763_n.jpg",
+  posse2020: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdsuxjr2HgGEVICz8H-7A4HP7aE4SPaywSvb08EH3d7ZnPDrTGPdXvwvRBzr8cEtS0738-fDArcPH_MuEf06q0Xsje4f-00VhDylw5fLe0YxjV_MZSLKZSf_xcnlbYazf3sMppo3ffQqQ/s2048/IMG_9692.JPG"
+};
+
+/* Selo de reserva (caso a imagem do logotipo não carregue) */
+const SEAL_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="50" cy="50" r="48" fill="#0f3029"/><circle cx="50" cy="50" r="43" fill="none" stroke="#dcc184" stroke-width="1.2"/>
+  <circle cx="50" cy="50" r="39" fill="none" stroke="#dcc184" stroke-width=".5" stroke-dasharray="1.5 2.5"/>
+  <path d="M50 22 C 58 32, 60 44, 50 58 C 40 44, 42 32, 50 22Z" fill="#dcc184" opacity=".9"/>
+  <path d="M50 58 L50 30" stroke="#0f3029" stroke-width="1"/>
+  <text x="50" y="74" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="12" letter-spacing="1.5" fill="#fff">APLE</text>
+</svg>`;
+
+function fillSeals(){
+  /* Selo vetorial provisório — substituir pelo brasão oficial em alta resolução */
+  document.querySelectorAll('[data-seal]').forEach(el=>{ el.innerHTML=SEAL_SVG; });
+}
+function fillImages(){
+  document.querySelectorAll('img[data-img]').forEach(img=>{
+    img.onerror=()=>{img.style.objectFit='contain';img.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#efe6d3"/><text x="200" y="155" text-anchor="middle" font-family="Georgia" font-size="16" fill="#8a7d66">Imagem do acervo APLE</text></svg>');img.onerror=null};
+    img.src=IMG[img.dataset.img];
+    img.loading='lazy';
+  });
+}
+
+/* ================== DADOS ================== */
+const PAGES = [
+  {id:'academicos',t:'Acadêmicos e Patronos',d:'As 40 cadeiras e seus patronos',i:'<path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.6"/>'},
+  {id:'presidentes',t:'Galeria dos Presidentes',d:'Quem conduziu a Academia',i:'<rect x="5" y="3" width="14" height="18" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 17a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.4"/>'},
+  {id:'diretoria',t:'Diretoria Executiva',d:'Biênio 2026–2028',i:'<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-6 10 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'},
+  {id:'insignias',t:'Insígnias',d:'Lema, fardão e comendas',i:'<circle cx="12" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'},
+  {id:'historico',t:'Histórico',d:'Da fundação aos dias de hoje',i:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.4"/>'}
+];
+
+const CHAIRS = {
+  3:{ac:'Maria do Socorro Barros y Durán', pat:'Waldemar Lopes', bio:'Jornalista precoce: aos 15 anos, em 1926, fundou o jornal “O Ideal”. Seguiu carreira no Recife e no Rio de Janeiro, onde atuou inclusive no IBGE.'},
+  8:{ac:'Tony Antunes', pat:'Pai de Jaorish Teles', bio:'Patrono ligado à família de Jaorish Teles, líder do Grupo Cultural dos Palmares (GRUCALP). Nome completo a confirmar com a Secretaria.'},
+  15:{ac:'Paulo Profeta', pat:'Aloisio da Silva Fraga', life:'1919', bio:'Nascido em Palmares em 1919, integrou a Força Expedicionária Brasileira na Segunda Guerra Mundial, trabalhou no comércio e na contabilidade e publicou “Fotografia em Verso” (1998).'},
+  18:{ac:'Vilmar Carvalho', pat:'Fábio Coelho da Silva', life:'1876 – 1908', bio:'Poeta, jornalista e tradutor. Escreveu para diversos jornais de Palmares e para o Diário de Pernambuco. Faleceu aos 32 anos, vítima da febre amarela.'},
+  25:{ac:'Nonato Barakah', pat:'Givanilton Mendes', bio:'Patrono da cadeira ocupada pelo poeta Nonato Barakah, membro cofundador da Academia.'},
+  29:{ac:'Sylvia Beltrão', pat:'Ezequias Pessoa de Siqueira', life:'1932', bio:'Nascido em 1932 na região de Palmares, trabalhou na saúde pública e cultivou a poesia metrificada e o verso humorístico. Figura na antologia “Poetas de Palmares” (1973).'},
+  30:{ac:'Adriano de Souza Sales', pat:'Dom José Pereira Alves', life:'1885 – 1947', bio:'Bispo católico nascido em Palmares. Foi bispo de Natal e, depois, de Niterói, e vice-presidente da Academia Pernambucana de Letras.'},
+  35:{ac:'Janilson Sales da Silva Oliveira', pat:'José Lagreca', bio:'Patrono da cadeira ocupada pelo atual presidente eleito da Academia, Janilson Sales.'}
+};
+
+const MEMBERS = ['José Ferreira Sales Filho (Picapau)','José Avani Tavares de Azevedo','Diego Romero Moreira Lopes','Luciano França','Maria da Conceição Ramos','José Durán y Durán','Célio Ferreira de Queiroz','Jussara Koury','Marcos Meyer','Eduardo Silva de Menezes','Reginaldo Oliveira','Rute Maria da Costa','Vanessa Ferreira dos Santos','José Rodrigues Filho','Juarez Carlos','Arantes Gomes','Ricardo Guerra','Elias Sabino de Oliveira','Erivaldo Santos','Marcondes Calazans','Eliete Carvalho','Lenivaldo Marques da Silva Lima'];
+
+const PRESIDENTS = [
+  {n:'Ricardo Antônio Guerra da Silva',t:'2015 – 2016',d:'Primeiro presidente da Academia. Tomou posse em 9 de maio de 2015.'},
+  {n:'Juarez Carlos',t:'2016 – 2020',d:'Conduziu a APLE por dois biênios consecutivos, período em que foram criadas as Comendas da Academia.'},
+  {n:'Adriano de Souza Sales',t:'2020 – 2022',d:'Empossado em 19 de dezembro de 2020, em sessão especial no salão da Secretaria Municipal de Educação.'},
+  {n:'Maria da Conceição Ramos',t:'2022 – 2024',d:'Primeira mulher a presidir a Academia Palmarense de Letras.'},
+  {n:'Vilmar Antônio Carvalho',t:'2025 – 2026',d:'Poeta e historiador. Em sua gestão foi instituído o Certificado Jaorish Teles.'},
+  {n:'Janilson Sales da Silva Oliveira',t:'2026 – 2028',d:'Eleito em 28 de novembro de 2026. Ocupa a cadeira nº 35, patrono José Lagreca.',cur:true}
+];
+
+const BOARD = {
+  top:[
+    {r:'Presidente',n:'Janilson Sales da Silva Oliveira',s:'Cadeira 35 · Patrono José Lagreca'},
+    {r:'Vice-presidente',n:'Nonato Barakah',s:'Cadeira 25 · Patrono Givanilton Mendes'}
+  ],
+  rest:[
+    {r:'Secretário',n:'Adriano de Souza Sales'},
+    {r:'Tesoureiro',n:'José Ferreira Sales Filho',s:'Picapau'},
+    {r:'Bibliotecário',n:'José Avani Tavares de Azevedo'},
+    {r:'Dir. de Publicidade',n:'Diego Romero Moreira Lopes'},
+    {r:'Orador',n:'Luciano França'}
+  ],
+  councils:[
+    {t:'Conselho Fiscal',l:['José Durán y Durán','Célio Queiroz','Conceição Ramos']},
+    {t:'Suplentes',l:['José Rodrigues Filho','Vanessa Ferreira dos Santos','Marcos Meyer']},
+    {t:'Comissão Eleitoral 2026',l:['Lenivaldo Marques da Silva Lima — Presidente','Rute Maria da Costa — Secretária','Maria do Socorro Barros y Durán — Fiscal']}
+  ]
+};
+
+const PAST = [
+  {t:'Biênio 2025–2026',l:[['Presidente','Vilmar Antônio Carvalho'],['Vice-presidente','Célio Ferreira de Queiroz'],['Secretário','Eduardo Silva de Menezes'],['Tesoureiro','José Ferreira Sales Filho (Picapau)'],['Bibliotecário','Janilson Sales da Silva Oliveira'],['Dir. de Publicidade','Tony Antunes'],['Oradora','Maria da Conceição Ramos'],['Conselho Fiscal','José Durán y Durán, Marcos Meyer, Avani Azevedo']]},
+  {t:'Gestão 2022–2024',l:[['Presidente','Conceição Ramos'],['Vice-presidente','Reginaldo Oliveira'],['Secretário','Janilson Sales'],['Tesoureiro','José Durán'],['Comunicação','Diego Moreira'],['Biblioteca','Marcondes Calazans'],['Orador Oficial','Luciano França']]},
+  {t:'Biênio 2020–2022',l:[['Presidente','Adriano Sales'],['Vice-presidente','Rute Costa'],['Secretária','Vanessa Ferreira'],['Tesoureiro','Célio Queiroz'],['Biblioteca','Eduardo Menezes'],['Publicidade','Erivaldo Santos'],['Orador','Janilson Sales']]},
+  {t:'Biênio 2018–2020',l:[['Presidente','Juarez Carlos'],['Vice-presidente','Arantes Gomes'],['Secretária','Conceição Ramos'],['Tesoureiro','Adriano Sales'],['Publicidade','Erivaldo Santos'],['Bibliotecário','Marcos Meyer'],['Orador','Reginaldo Oliveira']]},
+  {t:'Biênio 2016–2018',l:[['Presidente','Juarez Carlos'],['Vice-presidente','Arantes Gomes'],['Secretário','Adriano Sales'],['Tesoureiro','José Sales (Poeta Picapau)'],['Publicidade','Sylvia Beltrão'],['Bibliotecário','Nonato Barakah'],['Orador','Elias Sabino de Oliveira']]},
+  {t:'Primeira Diretoria (2015–2016)',l:[['Presidente','Ricardo Guerra'],['Vice-presidente','Socorro Durán'],['Secretaria e Tesouraria','Juarez Carlos'],['Comunicação','Arantes Gomes']]}
+];
+
+const INSIG = [
+  {tag:'Identidade',t:'Brasão e Selo',svg:'seal',d:'O selo da APLE identifica a Academia em seus documentos, diplomas e publicações oficiais, e acompanha o lema “Respeito, Amor e Harmonia”.'},
+  {tag:'Veste acadêmica',t:'Fardão da APLE',img:'fardao',d:'Traje de gala usado pelos acadêmicos nas sessões solenes, posses e cerimônias oficiais — expressão visual da dignidade da cadeira que cada membro ocupa.'},
+  {tag:'Comenda · 2016',t:'Comenda Ascenso Ferreira',img:'ascenso',d:'Homenageia o poeta palmarense Ascenso Ferreira (1895–1965), nome do modernismo e da poesia regional. Distingue quem contribui para a cultura e a educação de Palmares e região. Aprovada em outubro de 2016.'},
+  {tag:'Comenda · 2017',t:'Comenda Comandante Severiano Primo da Fonseca Lins',img:'severiano',d:'Celebra o palmarense nascido em 1902, pioneiro da aviação civil brasileira. Reconhece contribuições à cultura, à cidadania e à solidariedade na Mata Sul. Aprovada em junho de 2017.'},
+  {tag:'Honraria · 2025',t:'Certificado Jaorish Teles',svg:true,d:'Criado para homenagear os trabalhadores da cultura de Palmares e da Mata Sul, em memória de Jaorish Teles, líder do Grupo Cultural dos Palmares (GRUCALP). Entregue pela primeira vez em dezembro de 2025.'},
+  {tag:'Símbolo',t:'Hino da APLE',svg:'music',d:'Letra e música de Luciano França, com refrão musical de Reginaldo Oliveira. Entoado nas sessões solenes da Academia.',link:'https://academiapalmarensedeletras.blogspot.com/p/hino-da-aple.html'}
+];
+
+const TIMELINE = [
+  {y:'2014',t:'Fundação da Academia',d:'Em 9 de maio, nasce a Academia Palmarense de Letras, com 40 cadeiras efetivas — 25 para Palmares e 15 para a Mata Sul.'},
+  {y:'2015',t:'Primeiro presidente',d:'Ricardo Antônio Guerra da Silva toma posse como presidente em 9 de maio.'},
+  {y:'2016',t:'Comenda Ascenso Ferreira',d:'Em outubro, a Academia aprova sua primeira comenda, em homenagem ao grande poeta palmarense.'},
+  {y:'2017',t:'Comenda Severiano Lins',d:'Em junho, é criada a comenda que celebra o pioneiro palmarense da aviação civil.'},
+  {y:'2020',t:'Nova diretoria',d:'Em 19 de dezembro, sessão especial dá posse à diretoria presidida por Adriano Sales.'},
+  {y:'2022',t:'“A palavra feminina”',d:'Publicação do e-book gratuito com a poesia contemporânea de autoras da Mata Sul de Pernambuco.'},
+  {y:'2025',t:'Tributos e homenagens',d:'1º tributo ao poeta Juareiz Correya no Teatro Cinema Apolo, Semana do Cordelista e criação do Certificado Jaorish Teles.'},
+  {y:'2026',t:'Nova gestão eleita',d:'Em 28 de novembro, Janilson Sales é eleito presidente para o biênio 2026–2028.'}
+];
+
+/* ================== RENDER ================== */
+const $ = s=>document.querySelector(s);
+const initials = n=>n.replace(/\(.*?\)/g,'').split(' ').filter(w=>w.length>2&&!/^(da|de|do|dos|das|y)$/i.test(w)).map(w=>w[0]).filter((_, i, a)=>i===0||i===a.length-1).join('');
+
+$('#portal').innerHTML = PAGES.map(p=>`<a href="#${p.id}" data-go="${p.id}" class="reveal"><div class="ico"><svg viewBox="0 0 24 24">${p.i}</svg></div><h3>${p.t}</h3><p>${p.d}</p></a>`).join('');
+
+/* Plenário: 40 cadeiras em 4 fileiras */
+(function plenary(){
+  const svg=$('#plenarySvg'), cx=300, cy=285, rows=[{r:262,n:13},{r:212,n:11},{r:162,n:9},{r:112,n:7}];
+  let num=1, out='';
+  out+=`<path d="M${cx-62},${cy} a62,62 0 0 1 124,0" fill="#0f3029"/><text x="${cx}" y="${cy-18}" text-anchor="middle" font-family="Cinzel,Georgia" font-size="11" fill="#dcc184" letter-spacing="1.5">MESA</text>`;
+  rows.forEach(row=>{
+    for(let i=0;i<row.n;i++){
+      const a=Math.PI-0.07-(i/(row.n-1))*(Math.PI-0.14);
+      const x=cx+row.r*Math.cos(a), y=cy-row.r*Math.sin(a);
+      const known=!!CHAIRS[num];
+      const label=known?`Cadeira ${num}: ${CHAIRS[num].ac}, patrono ${CHAIRS[num].pat}`:`Cadeira ${num}`;
+      out+=`<g class="seat${known?' known':''}" data-n="${num}" tabindex="0" role="button" aria-label="${label}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${num}</text></g>`;
+      num++;
+    }
+  });
+  svg.innerHTML=out;
+  const pick=g=>{
+    svg.querySelectorAll('.seat.selected').forEach(s=>s.classList.remove('selected'));
+    g.classList.add('selected');
+    const n=+g.dataset.n, c=CHAIRS[n], card=$('#chairCard');
+    card.innerHTML = c
+      ? `<div class="num">${String(n).padStart(2,'0')}</div>
+         <div class="lbl">Acadêmico ocupante</div><h3>${c.ac}</h3>
+         <div class="lbl">Patrono${c.life?' · '+c.life:''}</div><h3 style="font-size:1.45rem;color:var(--gold-light)">${c.pat}</h3>
+         <p>${c.bio}</p>`
+      : `<div class="num">${String(n).padStart(2,'0')}</div>
+         <div class="lbl">Cadeira nº ${n}</div><h3>Informações a completar</h3>
+         <p class="hint">Os dados do acadêmico ocupante e do patrono desta cadeira serão publicados pela Secretaria da Academia.</p>
+         <p>A Academia reúne 25 cadeiras de Palmares e 15 da Mata Sul de Pernambuco.</p>`;
+  };
+  svg.addEventListener('click',e=>{const g=e.target.closest('.seat'); if(g) pick(g)});
+  svg.addEventListener('keydown',e=>{const g=e.target.closest('.seat'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g)}});
+})();
+
+$('#patronos').innerHTML = Object.entries(CHAIRS).map(([n,c])=>`
+  <article class="patrono reveal"><div class="cad">Nº ${String(n).padStart(2,'0')}</div>
+  <h3>${c.pat}</h3>${c.life?`<div class="life">${c.life}</div>`:'<div class="life">Patrono</div>'}
+  <p>${c.bio}</p><div class="occ">Ocupante: <b>${c.ac}</b></div></article>`).join('');
+
+$('#members').innerHTML = MEMBERS.map(m=>`<span>${m}</span>`).join('');
+
+$('#gallery').innerHTML = PRESIDENTS.map((p,i)=>`
+  <div class="pres reveal${p.cur?' current':''}">
+    <div class="portrait"><span>${initials(p.n)}</span><div class="ord">${p.cur?'Presidente eleito':(i+1)+'º Presidente'}</div></div>
+    <h3>${p.n}</h3><div class="term">${p.t}</div><p>${p.d}</p>
+  </div>`).join('');
+
+const mCard=(m)=>`<div class="member reveal"><div class="av">${initials(m.n)}</div><div><div class="role">${m.r}</div><h3>${m.n}</h3>${m.s?`<small>${m.s}</small>`:''}</div></div>`;
+$('#board').innerHTML = `
+  <div class="board-top">${BOARD.top.map(mCard).join('')}</div>
+  <div class="board-grid">${BOARD.rest.map(mCard).join('')}</div>
+  <div class="councils">${BOARD.councils.map(c=>`<div class="council reveal"><h3>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  <figure class="framed photo-strip reveal" style="margin-top:3rem"><img data-img="eleicao" alt="Assembleia Geral de eleição da Diretoria 2026–2028"><figcaption>Assembleia Geral de eleição — 28 de novembro de 2026</figcaption></figure>`;
+
+$('#pastBoards').innerHTML = PAST.map((b,i)=>`<details class="past"${i===0?' open':''}><summary>${b.t}</summary><div class="inner">${b.l.map(([r,n])=>`<div><b>${r}:</b> ${n}</div>`).join('')}</div></details>`).join('');
+
+const ICON = {
+  cert:`<svg viewBox="0 0 120 120"><rect x="14" y="20" width="92" height="66" fill="#fff" stroke="#b8914b" stroke-width="2"/><rect x="20" y="26" width="80" height="54" fill="none" stroke="#dcc184"/><path d="M32 40h56M32 50h56M40 60h40" stroke="#0f3029" stroke-width="2"/><circle cx="84" cy="84" r="14" fill="#7a2533"/><path d="M78 96l-4 16 10-6 10 6-4-16" fill="#7a2533"/></svg>`,
+  music:`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#0f3029"/><path d="M50 35v40a10 8 0 1 1-6-7V40l32-8v34a10 8 0 1 1-6-7V30" fill="none" stroke="#dcc184" stroke-width="3"/></svg>`
+};
+$('#insig').innerHTML = INSIG.map(x=>`
+  <article class="ins reveal"><div class="pic">${x.img?`<img data-img="${x.img}" alt="${x.t}">`:(x.svg==='music'?ICON.music:x.svg==='seal'?`<div style="width:150px;height:150px">${SEAL_SVG}</div>`:ICON.cert)}</div>
+  <div class="txt"><div class="tag">${x.tag}</div><h3>${x.t}</h3><p>${x.d}</p>${x.link?`<p><a href="${x.link}" target="_blank" rel="noopener">Ouvir e ler o Hino no blog →</a></p>`:''}</div></article>`).join('');
+
+$('#timeline').innerHTML = TIMELINE.map(e=>`<div class="tl reveal"><div class="yr">${e.y}</div><h3>${e.t}</h3><p>${e.d}</p></div>`).join('');
+
+fillSeals(); fillImages();
+
+/* ================== NAVEGAÇÃO (abas) ================== */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let first=true, io;
+function show(id){
+  if(!document.getElementById('p-'+id)) id='inicio';
+  const swap=()=>{
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='p-'+id));
+    document.querySelectorAll('nav.main a').forEach(a=>{ if(a.dataset.go===id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo({top:0,behavior:'instant'});
+    observe();
+  };
+  if(first||reduce){swap();first=false;return}
+  const c=$('#curtain'); c.classList.remove('go'); void c.offsetWidth; c.classList.add('go');
+  setTimeout(swap,340);
+  $('#mainNav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded','false');
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]'); if(!a) return;
+  e.preventDefault(); const id=a.dataset.go;
+  if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+  show(id);
+});
+window.addEventListener('popstate',()=>show(location.hash.slice(1)||'inicio'));
+show(location.hash.slice(1)||'inicio');
+
+/* Revelação ao rolar */
+function observe(){
+  if(reduce||!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));return}
+  io && io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+  document.querySelectorAll('.page.active .reveal:not(.in)').forEach(r=>io.observe(r));
+}
+observe();
+
+/* Contadores */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  if(reduce) return;
+  const end=+el.dataset.count, start=end>1000?end-60:0, t0=performance.now(), dur=1600;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=Math.round(start+(end-start)*e); if(k<1) requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+});
+
+/* Menu móvel, cabeçalho, topo */
+$('#menuBtn').addEventListener('click',()=>{const o=$('#mainNav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded',o)});
+const toTop=$('#toTop');
+addEventListener('scroll',()=>{ $('#header').classList.toggle('scrolled',scrollY>10); toTop.classList.toggle('show',scrollY>600) },{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+/* Acessibilidade */
+let fs=0;
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{
+  const v=+b.dataset.fs; fs = v===0?0:Math.max(0,Math.min(2,fs+v));
+  document.documentElement.classList.remove('fs-1','fs-2'); if(fs) document.documentElement.classList.add('fs-'+fs);
+}));
+$('#hcBtn').addEventListener('click',e=>{const on=document.body.classList.toggle('hc'); e.currentTarget.setAttribute('aria-pressed',on)});
+</script>
+</body>
+</html>

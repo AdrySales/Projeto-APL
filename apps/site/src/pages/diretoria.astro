@@ -1,0 +1,125 @@
+---
+/** Diretoria Executiva — GET /pages/diretoria + /boards */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Portrait from '../components/Portrait.astro';
+import Img from '../components/Img.astro';
+import { api, setPublicCache } from '../lib/api';
+import { NAV } from '../lib/site';
+
+const [{ settings, page }, boards] = await Promise.all([api.page('diretoria'), api.boards()]);
+setPublicCache(Astro.response.headers);
+
+const label = NAV.find((n) => n.key === 'diretoria')!.title;
+const current = boards.current;
+// Subtítulo do cabeçalho: conteúdo da página; na falta dele, a descrição da gestão atual
+const heroSubtitle = page.hero.subtitle || current?.description || '';
+const top = current?.members.filter((m) => m.highlight) ?? [];
+const rest = current?.members.filter((m) => !m.highlight) ?? [];
+---
+
+<BaseLayout settings={settings} title={label} description={heroSubtitle} current="diretoria">
+  <PageHero title={page.hero.title} fallbackTitle={label} subtitle={heroSubtitle} />
+
+  <section class="block">
+    <div class="wrap">
+      {
+        current ? (
+          <>
+            <div class="sec-head board-head reveal">
+              <div class="eyebrow">Gestão atual</div>
+              <h2>{current.title}</h2>
+              {page.hero.subtitle && current.description && <p>{current.description}</p>}
+            </div>
+            {top.length > 0 && (
+              <div class="board-top">
+                {top.map((m) => (
+                  <div class="member reveal">
+                    <div class="av">
+                      <Portrait name={m.name} photo={m.photo} />
+                    </div>
+                    <div>
+                      <div class="role">{m.role}</div>
+                      <h3>{m.name}</h3>
+                      {m.subtitle && <small>{m.subtitle}</small>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {rest.length > 0 && (
+              <div class="board-grid">
+                {rest.map((m) => (
+                  <div class="member reveal">
+                    <div class="av">
+                      <Portrait name={m.name} photo={m.photo} />
+                    </div>
+                    <div>
+                      <div class="role">{m.role}</div>
+                      <h3>{m.name}</h3>
+                      {m.subtitle && <small>{m.subtitle}</small>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {current.councils.length > 0 && (
+              <div class="councils">
+                {current.councils.map((c) => (
+                  <div class="council reveal">
+                    <h3>{c.title}</h3>
+                    {c.items.length > 0 && (
+                      <ul>
+                        {c.items.map((x) => (
+                          <li>{x}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            {current.image && (
+              <figure class="framed photo-strip reveal" style="margin-top:3rem">
+                <Img media={current.image} />
+                {current.image.caption && <figcaption>{current.image.caption}</figcaption>}
+              </figure>
+            )}
+          </>
+        ) : (
+          <p class="empty">A composição da diretoria será publicada em breve.</p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    boards.past.length > 0 && (
+      <section class="block alt">
+        <div class="wrap">
+          <SectionHead eyebrow={page.past.eyebrow} title={page.past.title} subtitle={page.past.subtitle} />
+          {boards.past.map((b, i) => (
+            <details class="past" open={i === 0}>
+              <summary>{b.title}</summary>
+              <div class="inner">
+                {b.members.map((m) => (
+                  <div>
+                    <b>{m.role}:</b> {m.name}
+                  </div>
+                ))}
+                {b.councils
+                  .filter((c) => c.items.length > 0)
+                  .map((c) => (
+                    <div>
+                      <b>{c.title}:</b> {c.items.join(', ')}
+                    </div>
+                  ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

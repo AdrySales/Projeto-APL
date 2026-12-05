@@ -1,0 +1,40 @@
+---
+/** Cabeçalho fixo com a marca e o menu principal (fixo). */
+import type { SiteSettings } from '../lib/api';
+import { NAV, splitBrand, type NavKey } from '../lib/site';
+import Seal from './Seal.astro';
+
+interface Props {
+  settings: SiteSettings;
+  current?: NavKey;
+}
+
+const { settings, current } = Astro.props;
+const [line1, line2] = splitBrand(settings.siteName);
+---
+
+<header class="site" id="header">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label={`${settings.siteName} — Início`}>
+      <span class="seal"><Seal logo={settings.logo} shortName={settings.shortName} /></span>
+      <span>
+        <span class="brand-title">{line1}{line2 && <br />}{line2}</span><br />
+        {settings.tagline && <span class="brand-sub">{settings.tagline}</span>}
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main" id="mainNav" aria-label="Menu principal">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

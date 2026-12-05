@@ -1,0 +1,30 @@
+---
+/** Cartão de álbum (listagem /galeria). */
+import { formatDateLong } from '@apl/shared';
+import type { AlbumSummary } from '../lib/api';
+import { eventDateIso, photoCountLabel } from '../lib/site';
+import Img from './Img.astro';
+
+interface Props {
+  album: AlbumSummary;
+}
+
+const { album } = Astro.props;
+---
+
+<a class="album-card reveal" href={`/galeria/${album.slug}`}>
+  <div class="pic">
+    {
+      album.cover ? (
+        <Img media={album.cover} variant="thumb" alt={album.cover.alt || album.title} />
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#dcc184" d="M4 5h16v14H4zM6 15l3.5-4 2.5 3 3-4 3 5z" /></svg>
+      )
+    }
+    <span class="count">{photoCountLabel(album.photoCount)}</span>
+  </div>
+  <div class="body">
+    {album.date && <time class="date" datetime={album.date.slice(0, 10)}>{formatDateLong(eventDateIso(album.date))}</time>}
+    <h2>{album.title}</h2>
+  </div>
+</a>

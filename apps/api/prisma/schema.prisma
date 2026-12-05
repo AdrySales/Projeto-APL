@@ -1,0 +1,235 @@
+// =====================================================================
+// Academia Palmarense de Letras — modelo de dados
+// Validações de entrada ficam em packages/shared (Zod).
+// =====================================================================
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- Acesso
+
+/// Usuário do configurador (o sistema usa um único administrador).
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------- Mídia
+
+/// Arquivo da biblioteca de mídia.
+/// Imagem: UPLOAD_DIR/<id>.webp e <id>-sm.webp · Áudio: UPLOAD_DIR/<id>.<ext> (thumbName vazio).
+model Media {
+  id           String   @id @default(cuid())
+  kind         String   @default("image") // image | audio
+  fileName     String // <id>.webp
+  thumbName    String   @default("") // <id>-sm.webp
+  sourceUrl    String?  @unique // origem de arquivos importados (evita baixar duas vezes)
+  originalName String
+  mimeType     String   @default("image/webp")
+  width        Int
+  height       Int
+  size         Int
+  alt          String   @default("")
+  caption      String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------- Conteúdo fixo
+
+/// Configurações gerais (registro único, id = "site").
+model SiteSettings {
+  id        String   @id @default("site")
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+/// Conteúdo editável de cada aba (chave = inicio, academicos, ...).
+model PageContent {
+  key       String   @id
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+/// As 40 cadeiras do plenário.
+model Chair {
+  id              String   @id @default(cuid())
+  number          Int      @unique
+  occupantName    String   @default("")
+  occupantPhotoId String?
+  patronName      String   @default("")
+  patronLife      String   @default("")
+  patronBio       String   @default("")
+  patronFullBio   String   @default("")
+  patronPhotoId   String?
+  updatedAt       DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------- Coleções
+
+model Member {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  photoId     String?
+  visible     Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+model President {
+  id          String   @id @default(cuid())
+  name        String
+  term        String   @default("")
+  description String   @default("")
+  photoId     String?
+  isCurrent   Boolean  @default(false)
+  badge       String   @default("")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+/// Diretoria (gestão). members e councils são listas JSON validadas pelo boardSchema.
+model Board {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  isCurrent   Boolean  @default(false)
+  members     Json     @default("[]")
+  councils    Json     @default("[]")
+  imageId     String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+model Insignia {
+  id          String   @id @default(cuid())
+  tag         String   @default("")
+  title       String
+  description String   @default("")
+  imageId     String?
+  icon        String   @default("cert")
+  linkUrl     String   @default("")
+  linkLabel   String   @default("")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+model TimelineEvent {
+  id          String   @id @default(cuid())
+  year        String
+  title       String
+  description String   @default("")
+  imageId     String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+enum NewsStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model News {
+  id          String     @id @default(cuid())
+  title       String
+  slug        String     @unique
+  publishedAt DateTime
+  summary     String     @default("")
+  content     String     @default("")
+  coverId     String?
+  galleryIds  String[]   @default([])
+  externalUrl String     @default("")
+  featured    Boolean    @default(false)
+  status      NewsStatus @default(DRAFT)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+/// Álbum da Galeria de Fotos (um por evento).
+model Album {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  date        DateTime?
+  description String    @default("")
+  coverId     String?
+  photoIds    String[]  @default([])
+  published   Boolean   @default(true)
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([order])
+}
+
+/// Página do Acervo (estatuto, atas, poemas, hino...).
+model AcervoPage {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  category  String   @default("institucional")
+  summary   String   @default("")
+  content   String   @default("")
+  coverId   String?
+  audioId   String?
+  published Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category, order])
+}
+
+/// Livros dos acadêmicos (vitrine "livro aberto" e estante /livros).
+model Book {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  subtitle    String   @default("")
+  author      String
+  chairNumber Int?
+  year        String   @default("")
+  publisher   String   @default("")
+  coverId     String?
+  synopsis    String   @default("")
+  orderInfo   String   @default("")
+  buyUrl      String   @default("")
+  pages       Json     @default("[]") // BookPage[]: { title, text }
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}

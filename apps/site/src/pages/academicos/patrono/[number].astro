@@ -1,0 +1,85 @@
+---
+/** Patrono de uma cadeira — GET /settings + /chairs/:number (404 se vazia ou sem patrono) */
+import { CHAIR_COUNT, pad2 } from '@apl/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Portrait from '../../../components/Portrait.astro';
+import { api, isNotFound, notFound, setPublicCache } from '../../../lib/api';
+import { bookTextHtml } from '../../../lib/bookText';
+
+const number = Number(Astro.params.number);
+if (!Number.isInteger(number) || number < 1 || number > CHAIR_COUNT || String(number) !== Astro.params.number) return notFound();
+
+let data;
+try {
+  const [settings, chair] = await Promise.all([api.settings(), api.chair(number)]);
+  data = { settings, chair };
+} catch (err) {
+  if (isNotFound(err)) return notFound();
+  throw err;
+}
+const { settings, chair } = data;
+if (!chair.patronName.trim()) return notFound();
+setPublicCache(Astro.response.headers);
+
+// Biografia completa (texto simples: linha em branco = parágrafo; quebra simples mantida)
+const bio = chair.patronFullBio.trim() || chair.patronBio.trim();
+const bioHtml = bookTextHtml(bio, false);
+// Capitular só quando o primeiro parágrafo é longo (linhas curtas como "Por Fulano" ficariam estranhas)
+const firstLine = bio.split(/\r?\n/)[0] ?? '';
+const dropcap = firstLine.length > 160;
+const description = (chair.patronBio || bio).slice(0, 300);
+---
+
+<BaseLayout settings={settings} title={`${chair.patronName} — Patrono da Cadeira nº ${chair.number}`} description={description} image={chair.patronPhoto} current="academicos">
+  <PageHero
+    fallbackTitle={chair.patronName}
+    crumb={chair.patronName}
+    trail={[{ href: '/academicos', label: 'Acadêmicos e Patronos' }]}
+    titleClass="article-title"
+  >
+    <div class="meta">Patrono da Cadeira nº {pad2(chair.number)}{chair.patronLife && ` · ${chair.patronLife}`}</div>
+  </PageHero>
+
+  <section class="block">
+    <div class="wrap patron-page">
+      <aside class="patron-side reveal">
+        <div class="pres">
+          <div class="portrait">
+            <Portrait name={chair.patronName} photo={chair.patronPhoto} variant="full" />
+            <span class="ord">Cadeira nº {pad2(chair.number)}</span>
+          </div>
+          <h2 class="patron-name">{chair.patronName}</h2>
+          {chair.patronLife && <div class="term">{chair.patronLife}</div>}
+        </div>
+        {
+          chair.occupantName && (
+            <div class="patron-occ">
+              <div class="lbl">Ocupante da cadeira</div>
+              <div class="patron-occ-row">
+                {chair.occupantPhoto && (
+                  <img
+                    src={chair.occupantPhoto.thumbUrl || chair.occupantPhoto.url}
+                    alt={chair.occupantPhoto.alt || chair.occupantName}
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <b>{chair.occupantName}</b>
+              </div>
+            </div>
+          )
+        }
+        <a class="btn btn-gold patron-btn" href={`/academicos#cadeira-${chair.number}`}>Ver no plenário →</a>
+      </aside>
+
+      <article class="patron-bio reveal">
+        <div class="eyebrow" style="color:var(--gold)">Biografia</div>
+        {bioHtml ? <div class:list={['prose', { dropcap }]} set:html={bioHtml} /> : <p class="empty" style="text-align:left">A biografia deste patrono será publicada em breve.</p>}
+        <p class="more-link" style="text-align:left"><a href={`/academicos#patrono-${chair.number}`}>← Voltar aos patronos</a></p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
