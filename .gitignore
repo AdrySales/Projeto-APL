@@ -12,3 +12,6 @@ Thumbs.db
 *.log
 .vscode/*
 !.vscode/extensions.json
+
+# Backups gerados na VPS (infra/scripts/backup.sh)
+backups/
