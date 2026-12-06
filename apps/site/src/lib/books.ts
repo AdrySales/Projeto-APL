@@ -38,7 +38,7 @@ export function toReaderBook(b: BookData): ReaderBook {
 export const jsonForScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 /** Cores das lombadas (couro) — escolhidas de forma estável pelo slug. */
-const SPINES = ['#163f35', '#7a2533', '#24384f', '#5b3a24', '#3c4f2c', '#4a2a3f', '#2f4d4a', '#6b4a1f'];
+const SPINES = ['#132a52', '#7a2533', '#24384f', '#5b3a24', '#3c4f2c', '#4a2a3f', '#2f4d4a', '#6b4a1f'];
 
 function hash(s: string): number {
   let h = 2166136261;

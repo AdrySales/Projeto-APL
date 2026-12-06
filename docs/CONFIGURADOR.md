@@ -117,7 +117,7 @@ Em **Abas do site → Início**, a seção **Vitrine de livros** controla o livr
 
 ## Acadêmicos e Patronos
 
-- **Cadeiras:** as 40 cadeiras do plenário. Clique em uma para preencher o acadêmico ocupante, o patrono, as datas de vida, a biografia e as fotos. Cadeiras preenchidas ficam verdes no site.
+- **Cadeiras:** as 40 cadeiras do plenário. Clique em uma para preencher o acadêmico ocupante, o patrono, as datas de vida, a biografia e as fotos. Cadeiras preenchidas ficam em azul no site.
   - **Biografia (resumo):** texto curto exibido ao clicar na cadeira e no cartão do patrono.
   - **Biografia completa do patrono:** texto longo, opcional, com a vida e a obra em detalhes. Aparece na página própria do patrono no site. Deixe uma linha em branco entre os parágrafos.
 - **Membros:** a lista "Membros da Academia". Desmarque *Exibir no site* para esconder alguém sem apagar.

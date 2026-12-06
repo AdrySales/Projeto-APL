@@ -85,7 +85,7 @@ export const DEFAULT_PAGES: PageContentMap = {
     plenary: {
       title: 'Escolha uma cadeira',
       hint: 'Clique ou toque em qualquer número do plenário ao lado para ver o acadêmico ocupante e seu patrono.',
-      text: 'As cadeiras em verde já têm informações publicadas pela Academia.',
+      text: 'As cadeiras em azul já têm informações publicadas pela Academia.',
       emptyText: 'Os dados do acadêmico ocupante e do patrono desta cadeira serão publicados pela Secretaria da Academia.',
     },
     patronos: {
