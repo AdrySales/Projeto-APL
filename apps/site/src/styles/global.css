@@ -203,7 +203,7 @@ html.curtain-in .curtain{animation:curtainUncover .45s .05s cubic-bezier(.7,0,.3
 /* ===== Presidentes ===== */
 .gallery{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2rem}
 .pres{text-align:center}
-.portrait{width:190px;height:240px;margin:0 auto 1.2rem;border-radius:50%/50%;position:relative;background:radial-gradient(circle at 40% 30%,#2a6a57,var(--navy-900));display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold),0 0 0 14px #fff,0 0 0 15px var(--gold-light),var(--shadow);transition:transform .4s}
+.portrait{width:190px;height:240px;margin:0 auto 1.2rem;border-radius:50%/50%;position:relative;background:radial-gradient(circle at 40% 30%,#24497f,var(--navy-900));display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold),0 0 0 14px #fff,0 0 0 15px var(--gold-light),var(--shadow);transition:transform .4s}
 .pres:hover .portrait{transform:scale(1.04) rotate(-1deg)}
 .portrait span{font-family:var(--display);font-size:3.4rem;color:var(--gold-light);font-weight:600;letter-spacing:.04em}
 .portrait .ord{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--wine);color:#fff;font-family:var(--caps);font-size:.72rem;letter-spacing:.1em;padding:.35rem .9rem;white-space:nowrap}
