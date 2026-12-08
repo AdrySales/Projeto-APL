@@ -98,7 +98,7 @@ export function ChairFormModal({ chair, onClose }: { chair: WithMedia<Chair> | n
                 rows={5}
                 maxLength={3000}
                 fieldClassName="span-2"
-                help="Texto curto exibido no plenário (ao clicar na cadeira) e no cartão do patrono. Para um novo parágrafo, deixe uma linha em branco."
+                help="Texto curto, usado na página do patrono quando não há biografia completa. Para um novo parágrafo, deixe uma linha em branco."
               />
               <F.TextArea
                 name="patronFullBio"

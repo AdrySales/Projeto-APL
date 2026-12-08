@@ -761,3 +761,49 @@ body.hc .prose a[href*="/uploads/"]::before{background:#000}
   .mini-books img:nth-child(3n){height:128px}
   .mini-books img:nth-child(n+5){display:none}
 }
+
+/* ---------- Quadro das cadeiras (tabela) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.chairs-tools{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.chairs-hint{margin:0;color:var(--muted);font-style:italic;font-size:.95rem}
+.chairs-search{margin-left:auto}
+.chairs-search input{font:inherit;font-size:.95rem;padding:.6rem 1rem;border:1px solid var(--line);background:#fff;min-width:min(320px,100%);border-radius:0}
+.chairs-search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chairs-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.chairs-table thead th{background:var(--navy-800);color:var(--gold-light);font-family:var(--caps);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-align:left;padding:.95rem 1.2rem}
+.chairs-table td,.chairs-table tbody th{padding:.8rem 1.2rem;border-top:1px solid var(--line);vertical-align:middle;text-align:left}
+.chairs-table tbody tr:nth-child(even){background:#fbf8f1}
+.chairs-table tbody tr:hover{background:#f4eedf}
+.chairs-table tbody tr:target{background:#f3e6c8;box-shadow:inset 4px 0 0 var(--wine)}
+.chairs-table tr{scroll-margin-top:140px}
+.chairs-table .c-num{width:7.5rem;text-align:center}
+.chairs-table tbody .c-num span{display:inline-block;min-width:2.8rem;font-family:var(--display);font-size:1.55rem;font-weight:600;color:var(--navy-800);line-height:1}
+.chairs-table .person{display:flex;align-items:center;gap:.8rem}
+.chairs-table .person img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);flex:none}
+.chairs-table .person a{color:var(--navy-800);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(184,145,75,.5)}
+.chairs-table .person a:hover{color:var(--wine);border-color:var(--wine)}
+.chairs-table .person b{color:var(--text);font-weight:600}
+.chairs-table .person small{display:block;font-family:var(--caps);font-size:.7rem;letter-spacing:.08em;color:var(--gold);margin-top:.15rem}
+.chairs-table .tbd{color:#9a8f7c;font-style:italic;font-size:.95rem}
+.chairs-table tr.vacant .c-num span{color:#b3a88f}
+.chairs-none{text-align:center;color:var(--muted);font-style:italic;padding:1.5rem 0}
+.chairs-foot{font-size:.88rem;color:var(--muted);margin-top:.9rem}
+.copy .credit{flex-basis:100%;text-align:center;opacity:.75;font-size:.78rem}
+@media (max-width:640px){
+  .chairs-search{margin-left:0;width:100%}
+  .chairs-search input{width:100%;min-width:0}
+  .chairs-table thead{display:none}
+  .chairs-table,.chairs-table tbody,.chairs-table tr,.chairs-table td,.chairs-table tbody th{display:block;width:100%}
+  .chairs-table{border:0;box-shadow:none;background:none}
+  .chairs-table tbody tr{background:#fff!important;border:1px solid var(--line);margin-bottom:.6rem;padding:.7rem .9rem;display:grid;grid-template-columns:1fr 1fr;gap:.25rem .9rem}
+  .chairs-table tbody tr[hidden]{display:none}
+  .chairs-table tbody tr.vacant{padding:.55rem .9rem}
+  .chairs-table tbody th.c-num{grid-column:1/-1;width:auto;text-align:left;border:0;padding:0}
+  .chairs-table tbody th.c-num span{font-size:1.15rem;min-width:0}
+  .chairs-table tbody th.c-num::before{content:"Cadeira nº ";font-family:var(--caps);font-size:.68rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+  .chairs-table td{border:0;padding:0;width:auto;font-size:.95rem}
+  .chairs-table td::before{content:attr(data-label);display:block;font-family:var(--caps);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+  .chairs-table .person{gap:.5rem}
+  .chairs-table .person img{width:34px;height:34px}
+  .chairs-table .tbd{font-size:.88rem}
+}

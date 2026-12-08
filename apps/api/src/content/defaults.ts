@@ -80,13 +80,13 @@ export const DEFAULT_PAGES: PageContentMap = {
     hero: {
       title: 'Acadêmicos e Patronos',
       subtitle:
-        'Quarenta cadeiras, quarenta patronos. Toque em uma cadeira do plenário para conhecer quem a ocupa e a quem ela presta homenagem.',
+        'Quarenta cadeiras, quarenta patronos. Conheça quem ocupa cada cadeira da Academia e a quem ela presta homenagem.',
     },
     plenary: {
-      title: 'Escolha uma cadeira',
-      hint: 'Clique ou toque em qualquer número do plenário ao lado para ver o acadêmico ocupante e seu patrono.',
-      text: 'As cadeiras em azul já têm informações publicadas pela Academia.',
-      emptyText: 'Os dados do acadêmico ocupante e do patrono desta cadeira serão publicados pela Secretaria da Academia.',
+      title: 'Quadro das cadeiras',
+      hint: 'Clique no nome de um patrono para ler a biografia.',
+      text: 'Cada cadeira homenageia um patrono e é ocupada por um acadêmico da APLE.',
+      emptyText: 'os dados desta cadeira serão publicados pela Secretaria da Academia.',
     },
     patronos: {
       eyebrow: 'Patronos',

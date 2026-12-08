@@ -29,7 +29,7 @@ export function ChairsPage() {
     <>
       <PageHeader
         title="Cadeiras"
-        description={`As ${CHAIR_COUNT} cadeiras do plenário, cada uma com seu patrono e seu ocupante. Clique em uma cadeira para editá-la.`}
+        description={`As ${CHAIR_COUNT} cadeiras da Academia, cada uma com seu patrono e seu ocupante. Clique em uma cadeira para editá-la.`}
         breadcrumbs={[{ label: 'Acadêmicos e Patronos' }, { label: 'Cadeiras' }]}
         actions={
           <>

@@ -1,0 +1,107 @@
+---
+/**
+ * Quadro das 40 cadeiras em tabela: nº, patrono e acadêmico ocupante.
+ * O nome do patrono leva à página com a biografia. Em telas pequenas,
+ * cada linha vira um cartão. A busca filtra as linhas sem recarregar.
+ */
+import { CHAIR_COUNT, isChairFilled, pad2 } from '@apl/shared';
+import type { AcademicosPage } from '@apl/shared';
+import type { ChairData } from '../lib/api';
+
+interface Props {
+  chairs: ChairData[];
+  texts: AcademicosPage['plenary'];
+}
+
+const { chairs, texts } = Astro.props;
+const byNumber = new Map(chairs.map((c) => [c.number, c]));
+const rows = Array.from({ length: CHAIR_COUNT }, (_, i) => {
+  const chair = byNumber.get(i + 1);
+  return { n: i + 1, chair: chair && isChairFilled(chair) ? chair : undefined };
+});
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+---
+
+<div class="chairs-table-wrap" data-chairs-table>
+  <div class="chairs-tools">
+    {texts.hint && <p class="chairs-hint">{texts.hint}</p>}
+    <label class="chairs-search">
+      <span class="sr-only">Buscar por nome ou número da cadeira</span>
+      <input type="search" placeholder="Buscar por nome ou nº da cadeira" autocomplete="off" data-chairs-search />
+    </label>
+  </div>
+
+  <table class="chairs-table">
+    <thead>
+      <tr>
+        <th scope="col" class="c-num">Cadeira</th>
+        <th scope="col">Patrono</th>
+        <th scope="col">Acadêmico ocupante</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ n, chair }) => (
+          <tr
+            id={`cadeira-${n}`}
+            class:list={{ vacant: !chair }}
+            data-search={norm(`${n} ${pad2(n)} ${chair?.patronName ?? ''} ${chair?.occupantName ?? ''}`)}
+          >
+            <th scope="row" class="c-num">
+              <span>{pad2(n)}</span>
+            </th>
+            <td class="c-patron" data-label="Patrono">
+              {chair?.patronName ? (
+                <div class="person">
+                  {chair.patronPhoto && (
+                    <img src={chair.patronPhoto.thumbUrl || chair.patronPhoto.url} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                  )}
+                  <div>
+                    <a href={`/academicos/patrono/${n}`}>{chair.patronName}</a>
+                    {chair.patronLife && <small>{chair.patronLife}</small>}
+                  </div>
+                </div>
+              ) : (
+                <span class="tbd">A definir</span>
+              )}
+            </td>
+            <td class="c-occ" data-label="Ocupante">
+              {chair?.occupantName ? (
+                <div class="person">
+                  {chair.occupantPhoto && (
+                    <img src={chair.occupantPhoto.thumbUrl || chair.occupantPhoto.url} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                  )}
+                  <b>{chair.occupantName}</b>
+                </div>
+              ) : (
+                <span class="tbd">A definir</span>
+              )}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="chairs-none" hidden data-chairs-none>Nenhuma cadeira encontrada.</p>
+  {texts.emptyText && <p class="chairs-foot">“A definir”: {texts.emptyText}</p>}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-chairs-table]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-chairs-search]');
+    const none = root.querySelector<HTMLElement>('[data-chairs-none]');
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    if (!input) return;
+    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    input.addEventListener('input', () => {
+      const q = norm(input.value);
+      let shown = 0;
+      for (const tr of rows) {
+        const hit = !q || (/^\d+$/.test(q) ? tr.id === `cadeira-${Number(q)}` : (tr.dataset.search ?? '').includes(q));
+        tr.hidden = !hit;
+        if (hit) shown++;
+      }
+      if (none) none.hidden = shown > 0;
+    });
+  });
+</script>

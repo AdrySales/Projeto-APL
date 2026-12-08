@@ -72,13 +72,13 @@ const description = (chair.patronBio || bio).slice(0, 300);
             </div>
           )
         }
-        <a class="btn btn-gold patron-btn" href={`/academicos#cadeira-${chair.number}`}>Ver no plenário →</a>
+        <a class="btn btn-gold patron-btn" href={`/academicos#cadeira-${chair.number}`}>Ver no quadro de cadeiras →</a>
       </aside>
 
       <article class="patron-bio reveal">
         <div class="eyebrow" style="color:var(--gold)">Biografia</div>
         {bioHtml ? <div class:list={['prose', { dropcap }]} set:html={bioHtml} /> : <p class="empty" style="text-align:left">A biografia deste patrono será publicada em breve.</p>}
-        <p class="more-link" style="text-align:left"><a href={`/academicos#patrono-${chair.number}`}>← Voltar aos patronos</a></p>
+        <p class="more-link" style="text-align:left"><a href={`/academicos#cadeira-${chair.number}`}>← Voltar às cadeiras</a></p>
       </article>
     </div>
   </section>
