@@ -2,11 +2,12 @@ import { z } from 'zod';
 import { mediaRefSchema, optionalText, optionalUrl, requiredText } from './common';
 
 /** Ícones vetoriais usados quando a insígnia não tem imagem. */
-export const INSIGNIA_ICONS = ['seal', 'cert', 'music'] as const;
+export const INSIGNIA_ICONS = ['seal', 'cert', 'music', 'flag'] as const;
 export const INSIGNIA_ICON_LABELS: Record<(typeof INSIGNIA_ICONS)[number], string> = {
   seal: 'Selo da Academia',
   cert: 'Certificado',
   music: 'Nota musical',
+  flag: 'Bandeira',
 };
 
 export const insigniaSchema = z.object({
