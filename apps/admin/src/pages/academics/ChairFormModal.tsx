@@ -21,6 +21,7 @@ const F = typedFields<ChairIn>();
 const toValues = (c: Chair): ChairIn => ({
   occupantName: c.occupantName,
   occupantPhotoId: c.occupantPhotoId,
+  occupantBio: c.occupantBio ?? '',
   patronName: c.patronName,
   patronLife: c.patronLife,
   patronBio: c.patronBio,
@@ -114,6 +115,13 @@ export function ChairFormModal({ chair, onClose }: { chair: WithMedia<Chair> | n
             </FormSection>
             <FormSection title="Ocupante" description="Acadêmico(a) que ocupa a cadeira atualmente.">
               <F.Text name="occupantName" label="Nome do ocupante" maxLength={160} />
+              <F.TextArea
+                name="occupantBio"
+                label="Biografia do acadêmico"
+                rows={12}
+                maxLength={60000}
+                help="Opcional. Com biografia, o nome do acadêmico vira um link para a página dele no site. Para um novo parágrafo, deixe uma linha em branco; *texto* fica em itálico."
+              />
               <F.Image name="occupantPhotoId" label="Foto do ocupante" emptyText="Sem foto: o site mostra as iniciais." />
             </FormSection>
           </form>

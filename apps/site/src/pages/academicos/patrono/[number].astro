@@ -67,7 +67,7 @@ const description = (chair.patronBio || bio).slice(0, 300);
                     decoding="async"
                   />
                 )}
-                <b>{chair.occupantName}</b>
+                {chair.occupantBio?.trim() ? <a href={`/academicos/academico/${chair.number}`}><b>{chair.occupantName}</b></a> : <b>{chair.occupantName}</b>}
               </div>
             </div>
           )

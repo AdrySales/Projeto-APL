@@ -7,6 +7,7 @@ export const CHAIR_COUNT = 40;
 export const chairSchema = z.object({
   occupantName: optionalText(160), // acadêmico ocupante
   occupantPhotoId: mediaRefSchema,
+  occupantBio: z.string().max(60_000).default(''), // biografia do acadêmico (página própria); linha em branco separa parágrafos
   patronName: optionalText(160),
   patronLife: optionalText(60), // ex.: "1876 – 1908"
   patronBio: optionalText(3000), // resumo exibido no plenário e no cartão do patrono
@@ -20,6 +21,7 @@ export interface Chair {
   number: number;
   occupantName: string;
   occupantPhotoId: string | null;
+  occupantBio: string;
   patronName: string;
   patronLife: string;
   patronBio: string;

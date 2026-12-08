@@ -84,7 +84,7 @@ export const DEFAULT_PAGES: PageContentMap = {
     },
     plenary: {
       title: 'Quadro das cadeiras',
-      hint: 'Clique no nome de um patrono para ler a biografia.',
+      hint: 'Clique em um nome sublinhado para ler a biografia.',
       text: 'Cada cadeira homenageia um patrono e é ocupada por um acadêmico da APLE.',
       emptyText: 'os dados desta cadeira serão publicados pela Secretaria da Academia.',
     },

@@ -69,6 +69,7 @@ model Chair {
   number          Int      @unique
   occupantName    String   @default("")
   occupantPhotoId String?
+  occupantBio     String   @default("")
   patronName      String   @default("")
   patronLife      String   @default("")
   patronBio       String   @default("")

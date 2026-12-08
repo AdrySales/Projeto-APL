@@ -71,7 +71,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
                   {chair.occupantPhoto && (
                     <img src={chair.occupantPhoto.thumbUrl || chair.occupantPhoto.url} alt="" width="44" height="44" loading="lazy" decoding="async" />
                   )}
-                  <b>{chair.occupantName}</b>
+                  {chair.occupantBio?.trim() ? <a href={`/academicos/academico/${n}`}>{chair.occupantName}</a> : <b>{chair.occupantName}</b>}
                 </div>
               ) : (
                 <span class="tbd">A definir</span>
