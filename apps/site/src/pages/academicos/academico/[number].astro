@@ -24,10 +24,10 @@ setPublicCache(Astro.response.headers);
 
 // Biografia (texto simples: linha em branco = parágrafo; quebra simples mantida)
 const bio = (chair.occupantBio ?? '').trim();
-const bioHtml = bookTextHtml(bio, false);
+const bioHtml = bookTextHtml(bio, true);
 const firstLine = bio.split(/\r?\n/)[0] ?? '';
 const dropcap = firstLine.length > 160;
-const description = bio ? bio.slice(0, 300) : `${chair.occupantName}, ocupante da Cadeira nº ${chair.number} da ${settings.siteName}.`;
+const description = bio ? bio.replace(/\*/g, '').slice(0, 300) : `${chair.occupantName}, ocupante da Cadeira nº ${chair.number} da ${settings.siteName}.`;
 ---
 
 <BaseLayout settings={settings} title={`${chair.occupantName} — Cadeira nº ${chair.number}`} description={description} image={chair.occupantPhoto} current="academicos">
