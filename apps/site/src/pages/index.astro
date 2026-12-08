@@ -124,6 +124,25 @@ const showBooks = books.show && openBook !== null;
     )
   }
 
+  {
+    showBooks && openBook && (
+      <section class="block books-desk" id="livros">
+        <div class="wrap">
+          <SectionHead eyebrow={books.eyebrow} title={books.title} subtitle={books.subtitle} fallbackTitle="Livros dos Apleanos" />
+          <OpenBook book={toReaderBook(openBook)} id="livro-aberto" bookLink />
+          <p class="book-caption" data-book-caption>
+            Aberto na mesa: <b data-field="title">{openBook.title}</b>, de <span data-field="author">{openBook.author}</span> ·{' '}
+            <a href={`/livros/${openBook.slug}`} data-field="link">Página do livro →</a>
+          </p>
+          {shelfBooks.length > 1 && <BookSpines books={shelfBooks} target="livro-aberto" active={openBook.slug} />}
+          <p class="more-link">
+            <a class="btn btn-gold" href="/livros">{books.buttonLabel || 'Ver todos os livros →'}</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
   <section class="block">
     <div class:list={['wrap about', { solo: !about.image }]}>
       <div class="reveal">
@@ -204,25 +223,6 @@ const showBooks = books.show && openBook !== null;
       <p class="more-link"><a class="btn btn-gold" href="/noticias">Ver todas as notícias →</a></p>
     </div>
   </section>
-
-  {
-    showBooks && openBook && (
-      <section class="block books-desk" id="livros">
-        <div class="wrap">
-          <SectionHead eyebrow={books.eyebrow} title={books.title} subtitle={books.subtitle} fallbackTitle="Livros dos Apleanos" />
-          <OpenBook book={toReaderBook(openBook)} id="livro-aberto" bookLink />
-          <p class="book-caption" data-book-caption>
-            Aberto na mesa: <b data-field="title">{openBook.title}</b>, de <span data-field="author">{openBook.author}</span> ·{' '}
-            <a href={`/livros/${openBook.slug}`} data-field="link">Página do livro →</a>
-          </p>
-          {shelfBooks.length > 1 && <BookSpines books={shelfBooks} target="livro-aberto" active={openBook.slug} />}
-          <p class="more-link">
-            <a class="btn btn-gold" href="/livros">{books.buttonLabel || 'Ver todos os livros →'}</a>
-          </p>
-        </div>
-      </section>
-    )
-  }
 
   {
     follow.length > 0 && (

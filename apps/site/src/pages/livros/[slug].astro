@@ -27,7 +27,7 @@ const hasBuy = Boolean(book.orderInfo.trim() || book.buyUrl.trim());
 const description = book.synopsis.trim() || `${book.title}, de ${book.author} — Livros dos Apleanos.`;
 ---
 
-<BaseLayout settings={settings} title={book.title} description={description.slice(0, 300)} image={book.cover} current="acervo">
+<BaseLayout settings={settings} title={book.title} description={description.slice(0, 300)} image={book.cover} current="livros">
   <PageHero
     fallbackTitle={book.title}
     crumb={book.title}

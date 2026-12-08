@@ -288,6 +288,11 @@ body.hc a{text-decoration:underline}
 
 /* ===== Responsivo ===== */
 /* Menu vira "☰ Menu" quando não cabe em uma linha */
+/* Menu com 9 itens: aperta o espaçamento antes de virar menu sanduíche */
+@media (max-width:1360px){
+  nav.main a{padding:.6rem .42rem;letter-spacing:.04em}
+  nav.main a::after{left:.42rem;right:.42rem}
+}
 @media (max-width:1180px){
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
   nav.main.open{display:block}

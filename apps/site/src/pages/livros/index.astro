@@ -11,7 +11,7 @@ const label = 'Livros dos Apleanos';
 const authors = new Set(books.map((b) => b.author.trim().toLowerCase())).size;
 ---
 
-<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="acervo">
+<BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="livros">
   <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
 
   <section class="block books-desk">
