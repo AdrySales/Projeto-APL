@@ -793,7 +793,7 @@ body.hc .prose a[href*="/uploads/"]::before{background:#000}
 .chairs-table tr.vacant .c-num span{color:#b3a88f}
 .chairs-none{text-align:center;color:var(--muted);font-style:italic;padding:1.5rem 0}
 .chairs-foot{font-size:.88rem;color:var(--muted);margin-top:.9rem}
-.copy .credit{flex-basis:100%;text-align:center;opacity:.75;font-size:.78rem}
+.copy-left{display:flex;flex-direction:column;gap:.35rem}
 @media (max-width:640px){
   .chairs-search{margin-left:0;width:100%}
   .chairs-search input{width:100%;min-width:0}
