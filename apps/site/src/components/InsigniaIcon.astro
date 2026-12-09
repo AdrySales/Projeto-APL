@@ -1,21 +1,18 @@
 ---
-/** Ícones vetoriais das insígnias sem imagem (seal / cert / music / flag). */
+/** Ícones das insígnias sem imagem: seal (logotipo oficial) e os vetoriais cert / music / flag. */
 import type { Insignia } from '@apl/shared';
-import Seal from './Seal.astro';
+import { LOGO } from '../lib/brand';
 
 interface Props {
   icon: Insignia['icon'];
-  shortName: string;
 }
 
-const { icon, shortName } = Astro.props;
+const { icon } = Astro.props;
 ---
 
 {
   icon === 'seal' ? (
-    <div style="width:150px;height:150px">
-      <Seal shortName={shortName} />
-    </div>
+    <img src={LOGO.src} width={LOGO.width} height={LOGO.height} alt="Brasão da Academia Palmarense de Letras" decoding="async" loading="lazy" />
   ) : icon === 'music' ? (
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <circle cx="60" cy="60" r="50" fill="#0c1d3a" />

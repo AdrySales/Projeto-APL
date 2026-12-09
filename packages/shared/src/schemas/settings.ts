@@ -9,7 +9,7 @@ export const settingsSchema = z.object({
   seoDescription: optionalText(300).default(
     'Academia Palmarense de Letras — Palmares, Pernambuco. Terra dos Poetas.',
   ),
-  logoId: mediaRefSchema, // brasão/selo oficial (sem imagem = selo vetorial provisório)
+  logoId: mediaRefSchema, // brasão/selo (sem imagem = brasão oficial em apps/site/public)
   motto: z.array(z.string().trim().min(1).max(40)).max(5).default(['Respeito', 'Amor', 'Harmonia']),
   email: optionalText(160),
   city: optionalText(160).default('Palmares — Pernambuco'),

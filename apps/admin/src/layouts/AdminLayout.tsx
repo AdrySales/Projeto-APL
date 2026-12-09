@@ -208,17 +208,7 @@ export function AdminLayout() {
   );
 }
 
-/** Selo provisório (o brasão oficial é configurado em Configurações gerais). */
+/** Brasão oficial da APLE (public/brasao-aple-sm.webp). */
 export function Seal({ size = 44 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" className="seal">
-      <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
-      <path d="M20 40c4-2 8-3 12-3s8 1 12 3V22c-4-2-8-3-12-3s-8 1-12 3z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M32 19v18" stroke="currentColor" strokeWidth="1.6" />
-      <text x="32" y="52" textAnchor="middle" fontFamily="Cinzel, Georgia, serif" fontSize="7" fill="currentColor" letterSpacing="1">
-        APLE
-      </text>
-    </svg>
-  );
+  return <img src="/brasao-aple-sm.webp" width={size} height={Math.round((size * 170) / 160)} alt="" className="seal" />;
 }

@@ -47,7 +47,7 @@ const label = NAV.find((n) => n.key === 'insignias')!.title;
                   {x.image ? (
                     <Img media={x.image} variant="thumb" alt={x.image.alt || x.title} />
                   ) : (
-                    <InsigniaIcon icon={x.icon} shortName={settings.shortName} />
+                    <InsigniaIcon icon={x.icon} />
                   )}
                 </div>
                 <div class="txt">

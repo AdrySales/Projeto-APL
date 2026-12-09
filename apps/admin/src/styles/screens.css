@@ -21,7 +21,7 @@
   margin-bottom: 1.5rem;
 }
 .login__brand .seal {
-  color: var(--gold);
+  display: block;
   margin: 0 auto 0.5rem;
 }
 .login__title {

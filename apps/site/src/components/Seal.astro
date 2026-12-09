@@ -1,38 +1,23 @@
 ---
 /**
  * Selo da Academia: logotipo enviado no configurador (settings.logo) ou,
- * na falta dele, o selo vetorial provisório do protótipo.
+ * na falta dele, o brasão oficial da APLE que acompanha o site (public/).
  */
 import type { Media } from '@apl/shared';
+import { BRASAO, BRASAO_SM } from '../lib/brand';
 
 interface Props {
   logo?: Media | null;
-  shortName: string;
   /** Usa a imagem grande (medalhão) em vez da miniatura. */
   large?: boolean;
 }
 
-const { logo, shortName, large = false } = Astro.props;
+const { logo, large = false } = Astro.props;
+const img = logo
+  ? { src: large ? logo.url : logo.thumbUrl || logo.url, width: logo.width || undefined, height: logo.height || undefined }
+  : large
+    ? BRASAO
+    : BRASAO_SM;
 ---
 
-{
-  logo ? (
-    <img
-      class="seal-img"
-      src={large ? logo.url : logo.thumbUrl || logo.url}
-      alt=""
-      width={logo.width || undefined}
-      height={logo.height || undefined}
-      decoding="async"
-    />
-  ) : (
-    <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="50" cy="50" r="48" fill="#0c1d3a" />
-      <circle cx="50" cy="50" r="43" fill="none" stroke="#dcc184" stroke-width="1.2" />
-      <circle cx="50" cy="50" r="39" fill="none" stroke="#dcc184" stroke-width=".5" stroke-dasharray="1.5 2.5" />
-      <path d="M50 22 C 58 32, 60 44, 50 58 C 40 44, 42 32, 50 22Z" fill="#dcc184" opacity=".9" />
-      <path d="M50 58 L50 30" stroke="#0c1d3a" stroke-width="1" />
-      <text x="50" y="74" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="12" letter-spacing="1.5" fill="#fff" textLength={shortName.length > 6 ? 60 : undefined} lengthAdjust="spacingAndGlyphs">{shortName}</text>
-    </svg>
-  )
-}
+<img class="seal-img" src={img.src} alt="" width={img.width} height={img.height} decoding="async" />

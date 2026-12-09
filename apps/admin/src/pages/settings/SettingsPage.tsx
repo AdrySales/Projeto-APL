@@ -37,8 +37,8 @@ export function SettingsPage() {
             <F.Image
               name="logoId"
               label="Brasão / selo oficial"
-              emptyText="Sem imagem: o site exibe um selo provisório."
-              help="De preferência uma imagem quadrada, com fundo transparente (PNG ou WEBP)."
+              emptyText="Sem imagem: o site exibe o brasão oficial da APLE."
+              help="Opcional: substitui o brasão oficial que já acompanha o site. De preferência uma imagem quadrada, com fundo transparente (PNG ou WEBP)."
             />
           </div>
         </FormSection>

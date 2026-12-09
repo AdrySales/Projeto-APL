@@ -129,7 +129,7 @@ Em **Abas do site → Início**, a seção **Vitrine de livros** controla o livr
 
 ## Configurações gerais
 
-Aqui ficam o nome da Academia, o slogan, o **logotipo/brasão** (sem ele, o site usa um selo provisório), as palavras do lema, e-mail, endereço, redes sociais, textos do rodapé e a descrição usada pelo Google.
+Aqui ficam o nome da Academia, o slogan, o **logotipo/brasão** (sem ele, o site usa o brasão oficial da APLE, que já vem com o site), as palavras do lema, e-mail, endereço, redes sociais, textos do rodapé e a descrição usada pelo Google.
 
 ---
 
