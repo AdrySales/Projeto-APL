@@ -7,6 +7,7 @@ import AudioPlayer from '../../components/AudioPlayer.astro';
 import Img from '../../components/Img.astro';
 import { api, isNotFound, notFound, setPublicCache } from '../../lib/api';
 import { audioLabel, summaryIsDistinct } from '../../lib/site';
+import { HINO, HINO_SLUG } from '../../lib/brand';
 
 const slug = Astro.params.slug ?? '';
 
@@ -23,6 +24,8 @@ setPublicCache(Astro.response.headers);
 const { settings, page } = data;
 // Não repete a capa quando ela já aparece dentro do conteúdo
 const showCover = page.cover && !page.content.includes(page.cover.url);
+// O Hino sem capa própria exibe o brasão do Hino Oficial
+const showHinoSeal = page.slug === HINO_SLUG && !showCover;
 ---
 
 <BaseLayout settings={settings} title={page.title} description={page.summary} image={page.cover} current="acervo">
@@ -38,6 +41,13 @@ const showCover = page.cover && !page.content.includes(page.cover.url);
 
   <section class="block">
     <article class="wrap article">
+      {
+        showHinoSeal && (
+          <figure class="hino-seal">
+            <img src={HINO.src} width={HINO.width} height={HINO.height} alt="Brasão do Hino Oficial da Academia Palmarense de Letras" decoding="async" />
+          </figure>
+        )
+      }
       {page.audio && <AudioPlayer audio={page.audio} label={audioLabel(page.slug, page.title)} />}
       {
         showCover && page.cover && (
