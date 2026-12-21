@@ -165,13 +165,14 @@ const TIMELINE = [
 async function main() {
   console.log('🌱 Seed — Academia Palmarense de Letras');
 
-  // Administrador
-  const email = (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? '';
-  if (!email || password.length < 10) {
-    throw new Error('Defina ADMIN_EMAIL e ADMIN_PASSWORD (mín. 10 caracteres) no .env');
-  }
+  // Administrador: ADMIN_EMAIL/ADMIN_PASSWORD só são exigidos para criar o primeiro.
+  // Depois, a senha vale a do banco (trocada em Minha conta) e pode sair do .env.
   if ((await prisma.adminUser.count()) === 0) {
+    const email = (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase();
+    const password = process.env.ADMIN_PASSWORD ?? '';
+    if (!email || password.length < 10) {
+      throw new Error('Defina ADMIN_EMAIL e ADMIN_PASSWORD (mín. 10 caracteres) no .env para criar o administrador');
+    }
     await prisma.adminUser.create({ data: { email, passwordHash: await bcrypt.hash(password, 12) } });
     console.log(`• Administrador criado: ${email}`);
   } else {
