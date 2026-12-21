@@ -8,10 +8,16 @@ import ChairsTable from '../components/ChairsTable.astro';
 import { api, setPublicCache } from '../lib/api';
 import { NAV } from '../lib/site';
 
+/**
+ * Página em construção enquanto as informações dos acadêmicos são reunidas.
+ * Para reabrir a lista das cadeiras e dos membros, troque para `false`.
+ */
+const EM_CONSTRUCAO = true;
+
 const [{ settings, page }, chairs, members] = await Promise.all([
   api.page('academicos'),
-  api.chairs(),
-  api.members(),
+  EM_CONSTRUCAO ? [] : api.chairs(),
+  EM_CONSTRUCAO ? [] : api.members(),
 ]);
 setPublicCache(Astro.response.headers);
 
@@ -21,15 +27,33 @@ const label = NAV.find((n) => n.key === 'academicos')!.title;
 <BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="academicos">
   <PageHero title={page.hero.title} fallbackTitle={label} subtitle={page.hero.subtitle} />
 
-  <section class="block">
-    <div class="wrap">
-      <SectionHead eyebrow={`As ${CHAIR_COUNT} cadeiras`} title={page.plenary.title} subtitle={page.plenary.text} />
-      <ChairsTable chairs={chairs} texts={page.plenary} />
-    </div>
-  </section>
+  {
+    EM_CONSTRUCAO && (
+      <section class="block">
+        <div class="wrap">
+          <SectionHead
+            eyebrow="Página em construção"
+            title="Em breve"
+            subtitle={`Estamos reunindo as informações das ${CHAIR_COUNT} cadeiras da Academia, com seus acadêmicos e patronos. Volte em breve!`}
+          />
+        </div>
+      </section>
+    )
+  }
 
   {
-    (members.length > 0 || page.note) && (
+    !EM_CONSTRUCAO && (
+      <section class="block">
+        <div class="wrap">
+          <SectionHead eyebrow={`As ${CHAIR_COUNT} cadeiras`} title={page.plenary.title} subtitle={page.plenary.text} />
+          <ChairsTable chairs={chairs} texts={page.plenary} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    !EM_CONSTRUCAO && (members.length > 0 || page.note) && (
       <section class="block">
         <div class="wrap">
           {members.length > 0 && (
