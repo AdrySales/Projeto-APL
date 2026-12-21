@@ -54,7 +54,7 @@ const label = NAV.find((n) => n.key === 'insignias')!.title;
                   {x.tag && <div class="tag">{x.tag}</div>}
                   <h3>{x.title}</h3>
                   {toParagraphs(x.description).map((p) => (
-                    <p>{p}</p>
+                    <p class={/^Autor\b/.test(p) ? 'autor' : undefined}>{p}</p>
                   ))}
                   {x.linkUrl && (
                     <p>

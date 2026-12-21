@@ -248,6 +248,7 @@ details.past .inner b{color:var(--wine);font-weight:600}
 .ins h3{font-size:1.6rem}
 .ins .tag{font-family:var(--caps);font-size:.7rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
 .ins p{font-size:.98rem;margin:.6rem 0 0}
+.ins p.autor{font-style:italic;font-size:.88rem;color:var(--muted);margin-top:1rem}
 .motto-big{text-align:center;padding:3rem 1rem;background:var(--navy-800);color:#fff;margin-bottom:2.5rem;position:relative}
 .motto-big .w{display:flex;justify-content:center;gap:2.2rem;flex-wrap:wrap;font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);font-style:italic;color:var(--gold-light)}
 .motto-big .w i{font-style:normal;color:var(--gold);font-size:.5em;align-self:center}

@@ -11,6 +11,13 @@ import { PrismaClient, type Prisma } from '@prisma/client';
 import type { BoardMember, Council } from '@apl/shared';
 import { DEFAULT_PAGES, DEFAULT_SETTINGS } from '../src/content/defaults';
 import { storeImage } from '../src/modules/media/media.service';
+import {
+  HISTORICO_BANDEIRA,
+  HISTORICO_BRASAO,
+  HISTORICO_COMENDA_ASCENSO,
+  HISTORICO_COMENDA_SEVERIANO,
+  HISTORICO_FARDAO,
+} from './content/insignias';
 
 const prisma = new PrismaClient();
 const json = (v: unknown) => v as Prisma.InputJsonValue;
@@ -133,11 +140,11 @@ const BOARDS: { title: string; description: string; isCurrent?: boolean; members
 ];
 
 const INSIGNIAS = [
-  { tag: 'Identidade', title: 'Brasão e Selo', icon: 'seal', description: 'O selo da APLE identifica a Academia em seus documentos, diplomas e publicações oficiais, e acompanha o lema “Respeito, Amor e Harmonia”.' },
-  { tag: 'Veste acadêmica', title: 'Fardão da APLE', image: 'fardao', icon: 'cert', description: 'Traje de gala usado pelos acadêmicos nas sessões solenes, posses e cerimônias oficiais — expressão visual da dignidade da cadeira que cada membro ocupa.' },
-  { tag: 'Comenda · 2016', title: 'Comenda Ascenso Ferreira', image: 'ascenso', icon: 'cert', description: 'Homenageia o poeta palmarense Ascenso Ferreira (1895–1965), nome do modernismo e da poesia regional. Distingue quem contribui para a cultura e a educação de Palmares e região. Aprovada em outubro de 2016.' },
-  { tag: 'Comenda · 2017', title: 'Comenda Comandante Severiano Primo da Fonseca Lins', image: 'severiano', icon: 'cert', description: 'Celebra o palmarense nascido em 1902, pioneiro da aviação civil brasileira. Reconhece contribuições à cultura, à cidadania e à solidariedade na Mata Sul. Aprovada em junho de 2017.' },
-  { tag: 'Símbolo', title: 'Bandeira da APLE', icon: 'flag', description: 'Bandeira oficial da Academia Palmarense de Letras, símbolo que representa a instituição e o seu lema “Respeito, Amor e Harmonia”.' },
+  { tag: 'Identidade', title: 'Brasão e Selo', icon: 'seal', description: HISTORICO_BRASAO },
+  { tag: 'Veste acadêmica', title: 'Fardão da APLE', image: 'fardao', icon: 'cert', description: HISTORICO_FARDAO },
+  { tag: 'Comenda · 2016', title: 'Comenda Ascenso Ferreira', image: 'ascenso', icon: 'cert', description: HISTORICO_COMENDA_ASCENSO },
+  { tag: 'Comenda · 2017', title: 'Comenda Comandante Severiano Primo da Fonseca Lins', image: 'severiano', icon: 'cert', description: HISTORICO_COMENDA_SEVERIANO },
+  { tag: 'Símbolo', title: 'Bandeira da APLE', icon: 'flag', description: HISTORICO_BANDEIRA },
   { tag: 'Símbolo', title: 'Hino da APLE', icon: 'music', description: 'Letra e música de Luciano França, com refrão musical de Reginaldo Oliveira. Entoado nas sessões solenes da Academia.', linkUrl: '/acervo/hino-da-aple', linkLabel: 'Ouvir e ler o Hino →' },
 ];
 
