@@ -238,13 +238,15 @@ details.past .inner b{color:var(--wine);font-weight:600}
 .photo-strip{margin-top:3rem}
 
 /* ===== Insígnias ===== */
-.insig{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
-.ins{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:minmax(240px,42%) 1fr;overflow:hidden;transition:box-shadow .3s}
+.insig{display:grid;grid-template-columns:1fr;gap:2.2rem;max-width:1060px;margin-inline:auto}
+.ins{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:320px 1fr;overflow:hidden;transition:box-shadow .3s}
 .ins:hover{box-shadow:var(--shadow)}
-.ins .pic{background:radial-gradient(circle,#fff 0%,var(--ivory) 100%);display:grid;place-items:center;padding:1rem;border-right:1px solid var(--line)}
-.ins .pic img{width:100%;max-height:360px;object-fit:contain}
-.ins .pic svg{width:150px;height:150px}
-.ins .txt{padding:1.7rem}
+.ins .pic{background:radial-gradient(circle at 50% 30%,#fff 0%,var(--ivory) 100%);display:grid;align-items:start;justify-items:center;padding:2rem 1.6rem;border-right:1px solid var(--line)}
+.ins .pic img{width:100%;max-height:300px;object-fit:contain;position:sticky;top:7rem}
+.ins .pic svg{width:150px;height:150px;position:sticky;top:7rem}
+.ins:nth-child(even){grid-template-columns:1fr 320px}
+.ins:nth-child(even) .pic{order:2;border-right:0;border-left:1px solid var(--line)}
+.ins .txt{padding:2rem 2.4rem}
 .ins h3{font-size:1.6rem}
 .ins .tag{font-family:var(--caps);font-size:.7rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
 .ins p{font-size:.98rem;margin:.6rem 0 0}
@@ -314,8 +316,10 @@ body.hc a{text-decoration:underline}
   .stat:nth-child(2){border-right:0}
   .portal,.board-grid,.follow-grid{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:1fr 1fr}
-  .ins{grid-template-columns:1fr}
-  .ins .pic{border-right:0;border-bottom:1px solid var(--line)}
+  .ins,.ins:nth-child(even){grid-template-columns:1fr}
+  .ins .pic,.ins:nth-child(even) .pic{order:0;border:0;border-bottom:1px solid var(--line);padding:1.4rem}
+  .ins .pic img{position:static;max-height:240px}
+  .ins .txt{padding:1.6rem}
   .chair-card{position:static;min-height:0}
   .timeline::before{left:12px}
   .tl,.tl:nth-child(even){width:100%;margin-left:0;text-align:left;padding:0 0 2.4rem 2.8rem}
