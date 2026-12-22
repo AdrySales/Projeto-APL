@@ -88,6 +88,12 @@ docker compose ps                                     # todos devem estar "healt
 
 O importador pode ser executado de novo sem duplicar nada. Se alguma foto falhar por instabilidade da internet, rode-o novamente e ele baixa só o que faltou.
 
+Para trocar todos os livros da estante pelos de `apps/api/prisma/content/livros.ts` (capas em `apps/api/prisma/content/capas/`), depois de publicar a nova versão:
+
+```bash
+docker compose exec api node dist/livros.js
+```
+
 Pronto:
 
 - Site: `https://aple.org.br`

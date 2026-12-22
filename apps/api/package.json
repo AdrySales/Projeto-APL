@@ -15,7 +15,8 @@
     "db:seed": "dotenv -e ../../.env -- tsx prisma/seed.ts",
     "db:studio": "dotenv -e ../../.env -- prisma studio",
     "postinstall": "prisma generate",
-    "db:import-blog": "dotenv -e ../../.env -- tsx prisma/import-blogger.ts"
+    "db:import-blog": "dotenv -e ../../.env -- tsx prisma/import-blogger.ts",
+    "db:livros": "dotenv -e ../../.env -- tsx prisma/livros.ts"
   },
   "dependencies": {
     "@apl/shared": "*",

@@ -6,7 +6,7 @@
  *   • a página "Galeria de Fotos" → Álbuns (um por evento)
  *   • as demais páginas fixas    → Páginas do Acervo (o Hino ganha o áudio, baixado do Google Drive)
  *   • a página "Patronos"         → biografia completa e foto dos patronos nas Cadeiras
- *   • a página "Livros dos Apleanos" → módulo Livros (capas + páginas de leitura de prisma/content/livros.ts)
+ *   • a página "Livros dos Apleanos" → módulo Livros (livros e capas de prisma/content/)
  *   • arquivos do Google Drive/Docs citados nos textos (estatuto, atas, boletins...) → baixados para o
  *     site e os links reescritos para /uploads/... (arquivos privados no Drive continuam como link)
  *
@@ -20,7 +20,7 @@ import { PrismaClient } from '@prisma/client';
 import { DOCUMENT_EXTENSIONS, slugify, type AcervoCategory } from '@apl/shared';
 import { sanitizeRichText } from '../src/lib/sanitize';
 import { storeAudio, storeDocument, storeImage } from '../src/modules/media/media.service';
-import { LIVROS } from './content/livros';
+import { plantShelf } from './shelf';
 
 const BLOG = 'https://academiapalmarensedeletras.blogspot.com';
 const prisma = new PrismaClient();
@@ -403,7 +403,7 @@ async function main() {
   // 6. Patronos, livros e documentos do Google Drive
   const pageByKey = (key: string) => pages.find((pg) => altLink(pg).split('/p/').pop()?.replace(/\.html$/, '') === key);
   await importPatronos(pageByKey('patronos')?.content?.$t ?? '');
-  await importBooks(pageByKey('livros-dos-apleanos')?.content?.$t ?? '');
+  await importBooks();
   await rewriteDriveLinks();
 
   await describeImportedImages();
@@ -537,41 +537,13 @@ async function importPatronos(html: string) {
 }
 
 // ---------------------------------------------------------------- Livros
-/** Livros dos Apleanos: capas da página do blog + textos de prisma/content/livros.ts. */
-async function importBooks(html: string) {
+/** Livros dos Apleanos: textos de prisma/content/livros.ts e capas de prisma/content/capas/. */
+async function importBooks() {
   if ((await prisma.book.count()) > 0) {
     console.log('• Livros já existem, estante mantida');
     return;
   }
-  const covers: string[] = [];
-  html.replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>\s*<img\b[^>]*>\s*<\/a>|<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi, (_m, a?: string, src?: string) => {
-    covers.push((a || src)!);
-    return '';
-  });
-  for (const [order, { cover, ...book }] of LIVROS.entries()) {
-    const url = covers[cover - 1];
-    const coverId = url ? await importImage(url, `livro-${slugify(book.title)}`) : null;
-    if (coverId) await prisma.media.update({ where: { id: coverId }, data: { alt: `Capa do livro “${book.title}”, de ${book.author}` } });
-    await prisma.book.create({
-      data: {
-        title: book.title,
-        slug: slugify(book.title),
-        subtitle: book.subtitle ?? '',
-        author: book.author,
-        chairNumber: book.chairNumber ?? null,
-        year: book.year ?? '',
-        publisher: book.publisher ?? '',
-        coverId,
-        synopsis: book.synopsis ?? '',
-        orderInfo: book.orderInfo ?? '',
-        buyUrl: book.buyUrl ?? '',
-        pages: (book.pages ?? []).map((pg) => ({ title: pg.title ?? '', text: pg.text ?? '' })),
-        featured: book.featured ?? false,
-        order,
-      },
-    });
-    stats.books++;
-  }
+  stats.books = await plantShelf(prisma);
   console.log(`• Livros: ${stats.books} livros na estante`);
 }
 
