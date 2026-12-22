@@ -1,5 +1,5 @@
 /**
- * Livros dos Apleanos: as obras publicadas pela Academia Palmarense de Letras.
+ * Antologias da Academia (aba /antologias): as obras publicadas pela Academia Palmarense de Letras.
  *
  * `cover` é o arquivo da capa em prisma/content/capas/.
  * Formato do texto: linha em branco separa parágrafos; quebra simples é mantida;

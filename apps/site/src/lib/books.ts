@@ -1,4 +1,4 @@
-/** Livros dos Apleanos: dados enxutos para o livro aberto (SSR → navegador). */
+/** Antologias da Academia: dados enxutos para o livro aberto (SSR → navegador). */
 import type { BookData, BookSummaryData } from './api';
 
 /** O que o livro aberto precisa para montar as páginas no navegador. */

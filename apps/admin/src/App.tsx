@@ -52,9 +52,9 @@ export const router = createBrowserRouter([
       { path: 'acervo/novo', element: <AcervoFormPage /> },
       { path: 'acervo/:id', element: <AcervoFormPage /> },
 
-      { path: 'livros', element: <BooksListPage /> },
-      { path: 'livros/novo', element: <BookFormPage /> },
-      { path: 'livros/:id', element: <BookFormPage /> },
+      { path: 'antologias', element: <BooksListPage /> },
+      { path: 'antologias/novo', element: <BookFormPage /> },
+      { path: 'antologias/:id', element: <BookFormPage /> },
 
       { path: 'midia', element: <MediaLibraryPage /> },
 

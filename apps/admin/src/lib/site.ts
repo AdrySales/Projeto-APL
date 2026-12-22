@@ -31,5 +31,5 @@ export const PAGE_PATHS: Record<PageKey, string> = {
   noticias: '/noticias',
   galeria: '/galeria',
   acervo: '/acervo',
-  livros: '/livros',
+  livros: '/antologias',
 };

@@ -6,7 +6,7 @@ import type { SiteSettings } from './api';
 export const NAV = [
   { key: 'inicio', href: '/', label: 'Início', title: 'Início' },
   { key: 'academicos', href: '/academicos', label: 'Acadêmicos', title: 'Acadêmicos e Patronos' },
-  { key: 'livros', href: '/livros', label: 'Livros', title: 'Livros dos Apleanos' },
+  { key: 'livros', href: '/antologias', label: 'Antologias', title: 'Antologias da Academia' },
   { key: 'presidentes', href: '/presidentes', label: 'Presidentes', title: 'Galeria dos Presidentes' },
   { key: 'diretoria', href: '/diretoria', label: 'Diretoria', title: 'Diretoria Executiva' },
   { key: 'insignias', href: '/insignias', label: 'Insígnias', title: 'Insígnias' },

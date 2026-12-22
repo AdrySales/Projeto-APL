@@ -24,14 +24,14 @@ const { settings, book, prev, next } = data;
 const synopsisHtml = bookTextHtml(book.synopsis);
 const orderHtml = bookTextHtml(book.orderInfo);
 const hasBuy = Boolean(book.orderInfo.trim() || book.buyUrl.trim());
-const description = book.synopsis.trim() || `${book.title}, de ${book.author} — Livros dos Apleanos.`;
+const description = book.synopsis.trim() || `${book.title}, de ${book.author} — Antologias da Academia.`;
 ---
 
 <BaseLayout settings={settings} title={book.title} description={description.slice(0, 300)} image={book.cover} current="livros">
   <PageHero
     fallbackTitle={book.title}
     crumb={book.title}
-    trail={[{ href: '/livros', label: 'Livros dos Apleanos' }]}
+    trail={[{ href: '/antologias', label: 'Antologias da Academia' }]}
     subtitle={book.subtitle || undefined}
     titleClass="article-title"
   >
@@ -104,16 +104,16 @@ const description = book.synopsis.trim() || `${book.title}, de ${book.author} �
 
       {
         (prev || next) && (
-          <nav class="article-nav" aria-label="Outros livros">
+          <nav class="article-nav" aria-label="Outras antologias">
             {prev && (
-              <a href={`/livros/${prev.slug}`} rel="prev">
+              <a href={`/antologias/${prev.slug}`} rel="prev">
                 <small>← Livro anterior</small>
                 <b>{prev.title}</b>
                 <span class="nav-author">{prev.author}</span>
               </a>
             )}
             {next && (
-              <a class="next" href={`/livros/${next.slug}`} rel="next">
+              <a class="next" href={`/antologias/${next.slug}`} rel="next">
                 <small>Próximo livro →</small>
                 <b>{next.title}</b>
                 <span class="nav-author">{next.author}</span>
@@ -122,7 +122,7 @@ const description = book.synopsis.trim() || `${book.title}, de ${book.author} �
           </nav>
         )
       }
-      <p class="more-link"><a href="/livros">← Voltar à estante</a></p>
+      <p class="more-link"><a href="/antologias">← Voltar à estante</a></p>
     </div>
   </section>
 </BaseLayout>

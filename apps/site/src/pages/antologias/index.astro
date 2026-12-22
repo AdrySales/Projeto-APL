@@ -1,5 +1,5 @@
 ---
-/** Livros dos Apleanos — GET /pages/livros + /books (estante com todas as obras) */
+/** Antologias da Academia — GET /pages/livros + /books (estante com todas as obras) */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { api, setPublicCache } from '../../lib/api';
@@ -7,8 +7,7 @@ import { api, setPublicCache } from '../../lib/api';
 const [{ settings, page }, books] = await Promise.all([api.page('livros'), api.books()]);
 setPublicCache(Astro.response.headers);
 
-const label = 'Livros dos Apleanos';
-const authors = new Set(books.map((b) => b.author.trim().toLowerCase())).size;
+const label = 'Antologias da Academia';
 ---
 
 <BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="livros">
@@ -20,12 +19,12 @@ const authors = new Set(books.map((b) => b.author.trim().toLowerCase())).size;
         books.length > 0 ? (
           <>
             <p class="library-intro">
-              {books.length} {books.length === 1 ? 'livro' : 'livros'} de {authors} {authors === 1 ? 'acadêmico' : 'acadêmicos'} na estante da
-              Academia. Escolha uma obra para abri-la e folhear suas páginas.
+              {books.length} {books.length === 1 ? "obra publicada" : "obras publicadas"} pela Academia Palmarense de Letras. Escolha uma para abri-la e folhear
+              suas páginas.
             </p>
             <div class="library">
               {books.map((b) => (
-                <a class="shelf-book reveal" href={`/livros/${b.slug}`}>
+                <a class="shelf-book reveal" href={`/antologias/${b.slug}`}>
                   <div class="sb-stand">
                     <span class="sb-book">
                       {b.cover ? (
@@ -55,7 +54,7 @@ const authors = new Set(books.map((b) => b.author.trim().toLowerCase())).size;
             </div>
           </>
         ) : (
-          <p class="empty" style="color:#cdd6e4">A estante dos Apleanos está sendo organizada e será publicada em breve.</p>
+          <p class="empty" style="color:#cdd6e4">A estante das antologias está sendo organizada e será publicada em breve.</p>
         )
       }
     </div>

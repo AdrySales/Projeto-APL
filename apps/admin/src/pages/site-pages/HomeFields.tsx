@@ -58,8 +58,8 @@ export function HomeFields() {
       </FormSection>
 
       <FormSection
-        title="Vitrine de livros"
-        description="Livro aberto em destaque na página inicial, que o visitante pode folhear. Os livros são cadastrados na tela “Livros”; aparece aberto o livro marcado como “destaque” (se nenhum estiver marcado, o primeiro da lista)."
+        title="Vitrine das antologias"
+        description="Livro aberto em destaque na página inicial, que o visitante pode folhear. Os livros são cadastrados na tela “Antologias”; aparece aberto o livro marcado como “destaque” (se nenhum estiver marcado, o primeiro da lista)."
         columns={2}
       >
         <F.Checkbox name="books.show" label="Exibir na página inicial" help="Desmarque para esconder a vitrine sem apagar os textos." fieldClassName="span-2" />
@@ -67,9 +67,9 @@ export function HomeFields() {
           name="books.eyebrow"
           label="Chamada (texto pequeno acima do título)"
           maxLength={80}
-          help="Aparece em letras maiúsculas douradas. Ex.: LIVROS DOS APLEANOS"
+          help="Aparece em letras maiúsculas douradas. Ex.: ANTOLOGIAS DA ACADEMIA"
         />
-        <F.Text name="books.buttonLabel" label="Texto do botão" maxLength={60} help="Leva à aba Livros. Em branco = sem botão." />
+        <F.Text name="books.buttonLabel" label="Texto do botão" maxLength={60} help="Leva à aba Antologias. Em branco = sem botão." />
         <F.TextArea name="books.title" label="Título da seção" rows={2} maxLength={160} help={<MarkupHelp />} fieldClassName="span-2" />
         <F.TextArea name="books.subtitle" label="Subtítulo da seção" rows={2} maxLength={400} fieldClassName="span-2" />
       </FormSection>

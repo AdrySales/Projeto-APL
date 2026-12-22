@@ -27,7 +27,7 @@ const { books, target, active, label = 'Escolha outro livro na estante' } = Astr
       books.map((b) => (
         <a
           class="spine"
-          href={`/livros/${b.slug}`}
+          href={`/antologias/${b.slug}`}
           data-slug={b.slug}
           data-no-curtain
           style={spineStyle(b)}

@@ -15,6 +15,11 @@ export default defineConfig({
   },
   // Os links internos são sempre absolutos e sem barra final (/noticias, /academicos...)
   trailingSlash: 'ignore',
+  // A aba "Livros dos Apleanos" (/livros) passou a ser "Antologias da Academia" (/antologias)
+  redirects: {
+    '/livros': { status: 301, destination: '/antologias' },
+    '/livros/[slug]': { status: 301, destination: '/antologias/[slug]' },
+  },
   vite: {
     ssr: {
       // No monorepo, a raiz tem versões de "cookie" (2.x) e "zod" (4.x) diferentes das que o

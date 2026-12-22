@@ -69,10 +69,10 @@ export const DEFAULT_PAGES: PageContentMap = {
     news: { eyebrow: 'Notícias', title: 'Acontece na Academia', subtitle: '' },
     books: {
       show: true,
-      eyebrow: 'Livros dos Apleanos',
+      eyebrow: 'Antologias da Academia',
       title: 'Abra um *livro* da Academia',
-      subtitle: 'Folheie páginas das obras publicadas pelos nossos acadêmicos.',
-      buttonLabel: 'Ver todos os livros →',
+      subtitle: 'Folheie as antologias publicadas pela Academia Palmarense de Letras.',
+      buttonLabel: 'Ver todas as antologias →',
     },
     social: { eyebrow: 'Acompanhe', title: 'A Academia nas redes', subtitle: '' },
   },
@@ -160,8 +160,8 @@ export const DEFAULT_PAGES: PageContentMap = {
   },
   livros: {
     hero: {
-      title: 'Livros dos Apleanos',
-      subtitle: 'A estante da Academia: obras publicadas pelos acadêmicos da APLE. Escolha um livro e folheie suas páginas.',
+      title: 'Antologias da Academia',
+      subtitle: 'A estante da Academia: as antologias publicadas pela APLE. Escolha uma e folheie suas páginas.',
     },
   },
 };

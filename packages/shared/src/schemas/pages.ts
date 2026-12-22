@@ -155,7 +155,7 @@ export const PAGE_LABELS: Record<PageKey, string> = {
   noticias: 'Notícias',
   galeria: 'Galeria de Fotos',
   acervo: 'Acervo',
-  livros: 'Livros',
+  livros: 'Antologias',
 };
 
 export type HomePage = z.infer<typeof homePageSchema>;

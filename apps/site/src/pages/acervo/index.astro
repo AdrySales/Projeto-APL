@@ -34,12 +34,12 @@ const bookCovers = books.filter((b) => b.cover).slice(0, 5);
     <div class="wrap feature-stack">
       {
         books.length > 0 && (
-          <a class="gallery-feature books-feature reveal" href="/livros">
+          <a class="gallery-feature books-feature reveal" href="/antologias">
             <div class="txt">
-              <div class="eyebrow">Obras dos acadêmicos</div>
-              <h2>Livros dos Apleanos</h2>
-              <p>A estante da Academia: abra os livros publicados pelos nossos acadêmicos e folheie suas páginas.</p>
-              <span class="go">{`Ver ${books.length === 1 ? 'o livro' : `os ${books.length} livros`} →`}</span>
+              <div class="eyebrow">Publicações da Academia</div>
+              <h2>Antologias da Academia</h2>
+              <p>A estante da Academia: abra as antologias publicadas pela APLE e folheie suas páginas.</p>
+              <span class="go">{`Ver ${books.length === 1 ? 'a obra' : `as ${books.length} obras`} →`}</span>
             </div>
             <div class="mini-shelf" aria-hidden="true">
               <div class="mini-books">

@@ -1,5 +1,5 @@
 /**
- * Livro aberto (Livros dos Apleanos).
+ * Livro aberto (Antologias da Academia).
  *
  * - Monta as folhas no navegador: capa, folha de rosto, páginas de texto, sinopse e "Como adquirir".
  * - Textos longos são divididos em várias folhas medindo a altura real (nada transborda).
@@ -71,7 +71,7 @@ const blankHtml = () => `<div class="ob-blank">${FLEURON}</div>`;
 function endHtml(b: ReaderBook, bookHref: string): string {
   return `<div class="ob-end">
     ${FLEURON}
-    <p class="ob-end-t">Livros dos Apleanos</p>
+    <p class="ob-end-t">Antologias da Academia</p>
     <p class="ob-end-s">Academia Palmarense de Letras</p>
     ${bookHref ? `<a class="ob-link" href="${esc(bookHref)}">Página do livro →</a>` : ''}
   </div>`;
@@ -378,7 +378,7 @@ class OpenBook {
     const probe = leafElement({ kind: 'text', body: '', section: 'x', sectionId: 0 }, 2, this.book, d.portrait);
     this.measure.appendChild(probe);
     const body = probe.querySelector<HTMLElement>('.ob-body')!;
-    const bookHref = this.root.dataset.bookLink === 'true' ? `/livros/${this.book.slug}` : '';
+    const bookHref = this.root.dataset.bookLink === 'true' ? `/antologias/${this.book.slug}` : '';
     const prevLeaves = this.leaves;
     this.leaves = buildLeaves(this.book, body, !d.portrait, bookHref);
     this.measure.innerHTML = '';
@@ -420,7 +420,7 @@ class OpenBook {
   private fetchBook(slug: string): Promise<ReaderBook> {
     let p = this.cache.get(slug);
     if (!p) {
-      p = fetch(`/livros/${encodeURIComponent(slug)}.json`, { headers: { accept: 'application/json' } }).then((r) => {
+      p = fetch(`/antologias/${encodeURIComponent(slug)}.json`, { headers: { accept: 'application/json' } }).then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<ReaderBook>;
       });
@@ -445,7 +445,7 @@ class OpenBook {
       this.root.dispatchEvent(new CustomEvent('openbook:change', { detail: book, bubbles: true }));
     } catch {
       // Sem conexão: vai para a página do livro
-      location.assign(`/livros/${encodeURIComponent(slug)}`);
+      location.assign(`/antologias/${encodeURIComponent(slug)}`);
       return;
     } finally {
       if (ticket === this.loading) this.root.classList.remove('is-loading');

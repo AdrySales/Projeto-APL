@@ -49,7 +49,7 @@ const DESCRIPTIONS: Record<PageKey, string> = {
   noticias: 'Textos do topo da aba Notícias. As notícias são escritas na tela “Notícias”.',
   galeria: 'Textos do topo da Galeria de Fotos. Os álbuns são criados na tela “Galeria de Fotos”.',
   acervo: 'Textos da aba Acervo. Os documentos e textos do acervo são cadastrados na tela “Acervo”.',
-  livros: 'Textos do topo da aba Livros. Os livros são cadastrados na tela “Livros”.',
+  livros: 'Textos do topo da aba Antologias. As antologias são cadastradas na tela “Antologias”.',
 };
 
 /** Conteúdo salvo pode vir direto ou embrulhado em { content }. */

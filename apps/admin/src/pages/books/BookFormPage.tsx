@@ -81,8 +81,8 @@ export function BookFormPage() {
       published: b.published,
     }),
     toPayload: (v) => ({ ...v, chairNumber: v.chairNumber ? Number(v.chairNumber) : null }),
-    listPath: '/livros',
-    editPath: (newId) => `/livros/${newId}`,
+    listPath: '/antologias',
+    editPath: (newId) => `/antologias/${newId}`,
     messages: { created: 'Livro cadastrado.', saved: 'Livro salvo.', deleted: 'Livro excluído.' },
   });
   const record = entity.item.data;
@@ -91,13 +91,13 @@ export function BookFormPage() {
     <EntityFormPage
       entity={entity}
       title={entity.isNew ? 'Novo livro' : 'Editar livro'}
-      breadcrumbs={[{ label: 'Livros', to: '/livros' }, { label: entity.isNew ? 'Novo' : record?.title ?? '…' }]}
+      breadcrumbs={[{ label: 'Antologias', to: '/antologias' }, { label: entity.isNew ? 'Novo' : record?.title ?? '…' }]}
       headerActions={
         record && (
           <>
             {record.featured && <Badge tone="gold">Destaque</Badge>}
             {!record.published && <Badge tone="warning">Não publicado</Badge>}
-            {record.published && <ExternalButtonLink href={siteUrl(`/livros/${record.slug}`)}>Ver no site</ExternalButtonLink>}
+            {record.published && <ExternalButtonLink href={siteUrl(`/antologias/${record.slug}`)}>Ver no site</ExternalButtonLink>}
           </>
         )
       }
@@ -110,7 +110,7 @@ export function BookFormPage() {
             <F.Text name="title" label="Título" required maxLength={200} fieldClassName="span-2" help="Ex.: Versos da Mata Sul" />
             <F.Text name="subtitle" label="Subtítulo" maxLength={200} fieldClassName="span-2" help="Opcional. Ex.: poemas reunidos (1990–2020)" />
             <div className="span-2">
-              <SlugField basePath="/livros/" />
+              <SlugField basePath="/antologias/" />
             </div>
             <F.Text name="author" label="Autor(a)" required maxLength={160} help="Como deve aparecer no site. Ex.: Maria da Silva" />
             <F.Select name="chairNumber" label="Cadeira do autor na Academia" options={chairOptions} help="Opcional. Liga o livro à cadeira do(a) acadêmico(a)." />

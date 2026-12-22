@@ -1,5 +1,5 @@
 /**
- * Monta a estante de Livros dos Apleanos a partir de prisma/content/livros.ts
+ * Monta a estante da aba Antologias da Academia a partir de prisma/content/livros.ts
  * e das capas em prisma/content/capas/. Usado pelo importador do blog e por prisma/livros.ts.
  */
 import fs from 'node:fs/promises';

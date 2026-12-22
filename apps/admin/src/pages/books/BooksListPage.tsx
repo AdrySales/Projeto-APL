@@ -17,18 +17,18 @@ export function BooksListPage() {
   return (
     <CollectionListPage<BookRow>
       collection="books"
-      title="Livros"
-      description="Livros dos acadêmicos (“Livros dos Apleanos”), na ordem da estante do site. O livro em destaque aparece aberto na página inicial."
+      title="Antologias"
+      description="Antologias e livros da Academia, na ordem da estante do site (aba Antologias). O livro em destaque aparece aberto na página inicial."
       icon="bookOpen"
-      newPath="/livros/novo"
+      newPath="/antologias/novo"
       newLabel="Novo livro"
-      editPath={(b) => `/livros/${b.id}`}
+      editPath={(b) => `/antologias/${b.id}`}
       headerActions={
         <>
           <ButtonLink to="/paginas/livros" icon="layers">
             Textos da página
           </ButtonLink>
-          <ExternalButtonLink href={siteUrl('/livros')}>Ver no site</ExternalButtonLink>
+          <ExternalButtonLink href={siteUrl('/antologias')}>Ver no site</ExternalButtonLink>
         </>
       }
       row={(b) => ({
@@ -43,7 +43,7 @@ export function BooksListPage() {
         ),
       })}
       emptyTitle="Nenhum livro cadastrado"
-      emptyText="Cadastre os livros dos acadêmicos, com capa, apresentação, como adquirir e páginas de leitura (sumário, prefácio, trechos)."
+      emptyText="Cadastre as antologias da Academia, com capa, apresentação, como adquirir e páginas de leitura (sumário, prefácio, trechos)."
       itemNoun="este livro"
     />
   );

@@ -128,15 +128,15 @@ const showBooks = books.show && openBook !== null;
     showBooks && openBook && (
       <section class="block books-desk" id="livros">
         <div class="wrap">
-          <SectionHead eyebrow={books.eyebrow} title={books.title} subtitle={books.subtitle} fallbackTitle="Livros dos Apleanos" />
+          <SectionHead eyebrow={books.eyebrow} title={books.title} subtitle={books.subtitle} fallbackTitle="Antologias da Academia" />
           <OpenBook book={toReaderBook(openBook)} id="livro-aberto" bookLink />
           <p class="book-caption" data-book-caption>
             Aberto na mesa: <b data-field="title">{openBook.title}</b>, de <span data-field="author">{openBook.author}</span> ·{' '}
-            <a href={`/livros/${openBook.slug}`} data-field="link">Página do livro →</a>
+            <a href={`/antologias/${openBook.slug}`} data-field="link">Página do livro →</a>
           </p>
           {shelfBooks.length > 1 && <BookSpines books={shelfBooks} target="livro-aberto" active={openBook.slug} />}
           <p class="more-link">
-            <a class="btn btn-gold" href="/livros">{books.buttonLabel || 'Ver todos os livros →'}</a>
+            <a class="btn btn-gold" href="/antologias">{books.buttonLabel || 'Ver todas as antologias →'}</a>
           </p>
         </div>
       </section>
@@ -262,6 +262,6 @@ const showBooks = books.show && openBook !== null;
     };
     set('title', b.title);
     set('author', b.author);
-    caption.querySelector<HTMLAnchorElement>('[data-field="link"]')?.setAttribute('href', `/livros/${b.slug}`);
+    caption.querySelector<HTMLAnchorElement>('[data-field="link"]')?.setAttribute('href', `/antologias/${b.slug}`);
   });
 </script>
