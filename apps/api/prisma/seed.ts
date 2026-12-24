@@ -99,6 +99,7 @@ const CHAIRS: Record<number, { ac: string; pat: string; life?: string; bio: stri
 const MEMBERS = ['José Ferreira Sales Filho (Picapau)', 'José Avani Tavares de Azevedo', 'Diego Romero Moreira Lopes', 'Luciano França', 'Maria da Conceição Ramos', 'José Durán y Durán', 'Célio Ferreira de Queiroz', 'Jussara Koury', 'Marcos Meyer', 'Eduardo Silva de Menezes', 'Reginaldo Oliveira', 'Rute Maria da Costa', 'Vanessa Ferreira dos Santos', 'José Rodrigues Filho', 'Juarez Carlos', 'Arantes Gomes', 'Ricardo Guerra', 'Elias Sabino de Oliveira', 'Erivaldo Santos', 'Marcondes Calazans', 'Eliete Carvalho', 'Lenivaldo Marques da Silva Lima'];
 
 const PRESIDENTS = [
+  { name: 'Luciano de França Silva', term: '', description: 'Ocupa a cadeira nº 01, patrono Ascenso Ferreira.', badge: 'PRESIDENTE DE HONRA' },
   { name: 'Ricardo Antônio Guerra da Silva', term: '2015 – 2016', description: 'Primeiro presidente da Academia. Tomou posse em 9 de maio de 2015.' },
   { name: 'Juarez Carlos', term: '2016 – 2020', description: 'Conduziu a APLE por dois biênios consecutivos, período em que foram criadas as Comendas da Academia.' },
   { name: 'Adriano de Souza Sales', term: '2020 – 2022', description: 'Empossado em 19 de dezembro de 2020, em sessão especial no salão da Secretaria Municipal de Educação.' },

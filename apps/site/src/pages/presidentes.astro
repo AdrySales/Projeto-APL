@@ -11,6 +11,11 @@ const [{ settings, page }, presidents] = await Promise.all([api.page('presidente
 setPublicCache(Astro.response.headers);
 
 const label = NAV.find((n) => n.key === 'presidentes')!.title;
+
+// Presidente de honra não entra na contagem: o 1º Presidente continua sendo o 1º.
+const ehHonra = (badge: string) => /honra/i.test(badge);
+let n = 0;
+const ordinal = presidents.map((p) => (ehHonra(p.badge) ? 0 : ++n));
 ---
 
 <BaseLayout settings={settings} title={label} description={page.hero.subtitle} current="presidentes">
@@ -25,7 +30,7 @@ const label = NAV.find((n) => n.key === 'presidentes')!.title;
               <div class:list={['pres reveal', { current: p.isCurrent }]}>
                 <div class="portrait">
                   <Portrait name={p.name} photo={p.photo} />
-                  <div class="ord">{p.badge.trim() || `${i + 1}º Presidente`}</div>
+                  <div class="ord">{p.badge.trim() || `${ordinal[i]}º Presidente`}</div>
                 </div>
                 <h3>{p.name}</h3>
                 {p.term && <div class="term">{p.term}</div>}
